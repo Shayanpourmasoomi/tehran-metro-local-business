@@ -11,12 +11,6 @@
 \usepackage[section]{placeins}
 \setcounter{topnumber}{3}\setcounter{totalnumber}{4}
 \renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
-% ---------------------------------------------------------------------------
-% Version switch. Default = version without the instrument.
-% Version with the instrument:  pdflatex "\def\withiv{1}\input{main}"
-% ---------------------------------------------------------------------------
-\newif\ifiv
-\ifdefined\withiv\ivtrue\else\ivfalse\fi
 % ---- journal-style headings: I. INTRODUCTION, I.A. Subsection
 \renewcommand{\thesection}{\Roman{section}}
 \renewcommand{\thesubsection}{\thesection.\Alph{subsection}}

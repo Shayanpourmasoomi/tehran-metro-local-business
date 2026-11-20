@@ -216,13 +216,13 @@ body = ['\\multicolumn{4}{l}{\\textit{A. Difference-in-differences}} \\\\']
 for lab, b_, s_ in (('Average effect, years 0--8', 'post_avg', 'post_avg_se'), ('Simple ATT', 'simple', 'simple_se')):
     v = [(d1k.loc[z, b_], d1k.loc[z, s_]) for z in ('all', 'centre', 'periphery')]
     body += [row(lab, [coef(*x) for x in v]), row('', [se_(x[1]) for x in v])]
-ivpart = ['\\ifiv', '\\multicolumn{4}{l}{\\textit{B. Straight-line instrument}} \\\\']
+ivpart = ['\\multicolumn{4}{l}{\\textit{B. Straight-line instrument}} \\\\']
 v = [i1k.loc[(z, 'cell')] for z in ('all', 'centre', 'periphery')]; vc = [i1k.loc[(z, 'catchment')] for z in ('all', 'centre', 'periphery')]
 ivpart += [row('IV estimate', [coef(r.wald, r.wald_se) for r in v]), row('', [se_(r.wald_se) for r in v]), row('', [se_(r.wald_se, br='[]') for r in vc]),
            row('First stage', [coef(r.fs, r.fs_se, 2) for r in v]), row('', [se_(r.fs_se, 2) for r in v]),
-           row('Placebo lines, $p$-value', [f'{ri1k.loc[z, "ri_p"]:.3f}' for z in ('all', 'inner', 'outer')]), '\\fi']
+           row('Placebo lines, $p$-value', [f'{ri1k.loc[z, "ri_p"]:.3f}' for z in ('all', 'inner', 'outer')])]
 write('tab_r1000.tex', table('tab:r1000', 'Results with a 1 km Radius', 'lccc', H3, '\n'.join(body + ivpart),
-    'The specification is as in Table~\\ref{tab:main}\\ifiv\\ and Table~\\ref{tab:iv}\\fi, but with $R=1$ km for the treatment, for dropping cells near old stations\\ifiv\\ and for the instrument corridor\\fi. With the smaller radius, part of the area that gains from a station is coded as untreated. In the difference-in-differences, cells 1 to 1.5 km from a new station become controls, and since in the whole city these cells also gain (Appendix Table~\\ref{tab:rings}), the estimate is pushed toward zero.\\ifiv\\ In the IV, the same cells near a straight path raise the reduced form, while the first stage falls from 0.73 to 0.44, so the estimate is pushed up.\\fi\\ This is one reason we use 1.5 km in the main estimates. Standard errors clustered by cell in parentheses\\ifiv\\ and by catchment in brackets; stars refer to the standard errors in parentheses\\fi. ' + STARNOTE))
+    'The specification is as in Table~\\ref{tab:main} and Table~\\ref{tab:iv}, but with $R=1$ km for the treatment, for dropping cells near old stations and for the instrument corridor. With the smaller radius, part of the area that gains from a station is coded as untreated. In the difference-in-differences, cells 1 to 1.5 km from a new station become controls, and since in the whole city these cells also gain (Appendix Table~\\ref{tab:rings}), the estimate is pushed toward zero. In the IV, the same cells near a straight path raise the reduced form, while the first stage falls from 0.73 to 0.44, so the estimate is pushed up. This is one reason we use 1.5 km in the main estimates. Standard errors clustered by cell in parentheses and by catchment in brackets; stars refer to the standard errors in parentheses. ' + STARNOTE))
 
 # A.VI night-light robustness
 nspec = ['NTL_all_R1000', 'NTL_center_R1000', 'NTL_periphery_R1000']

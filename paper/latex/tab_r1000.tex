@@ -11,7 +11,6 @@ Average effect, years 0--8 & 1.9\sym{*} & 0.4 & 5.7\sym{**} \\
  & (1.0) & (1.0) & (2.9) \\
 Simple ATT & 1.5\sym{**} & 1.0 & 1.2 \\
  & (0.7) & (0.8) & (1.2) \\
-\ifiv
 \multicolumn{4}{l}{\textit{B. Straight-line instrument}} \\
 IV estimate & 9.1\sym{***} & 8.6\sym{***} & 9.7\sym{**} \\
  & (2.0) & (2.1) & (4.2) \\
@@ -19,11 +18,10 @@ IV estimate & 9.1\sym{***} & 8.6\sym{***} & 9.7\sym{**} \\
 First stage & 0.44\sym{***} & 0.44\sym{***} & 0.44\sym{***} \\
  & (0.03) & (0.03) & (0.08) \\
 Placebo lines, $p$-value & 0.005 & 0.005 & 0.085 \\
-\fi
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item \textit{Notes}: The specification is as in Table~\ref{tab:main}\ifiv\ and Table~\ref{tab:iv}\fi, but with $R=1$ km for the treatment, for dropping cells near old stations\ifiv\ and for the instrument corridor\fi. With the smaller radius, part of the area that gains from a station is coded as untreated. In the difference-in-differences, cells 1 to 1.5 km from a new station become controls, and since in the whole city these cells also gain (Appendix Table~\ref{tab:rings}), the estimate is pushed toward zero.\ifiv\ In the IV, the same cells near a straight path raise the reduced form, while the first stage falls from 0.73 to 0.44, so the estimate is pushed up.\fi\ This is one reason we use 1.5 km in the main estimates. Standard errors clustered by cell in parentheses\ifiv\ and by catchment in brackets; stars refer to the standard errors in parentheses\fi. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.
+\item \textit{Notes}: The specification is as in Table~\ref{tab:main} and Table~\ref{tab:iv}, but with $R=1$ km for the treatment, for dropping cells near old stations and for the instrument corridor. With the smaller radius, part of the area that gains from a station is coded as untreated. In the difference-in-differences, cells 1 to 1.5 km from a new station become controls, and since in the whole city these cells also gain (Appendix Table~\ref{tab:rings}), the estimate is pushed toward zero. In the IV, the same cells near a straight path raise the reduced form, while the first stage falls from 0.73 to 0.44, so the estimate is pushed up. This is one reason we use 1.5 km in the main estimates. Standard errors clustered by cell in parentheses and by catchment in brackets; stars refer to the standard errors in parentheses. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

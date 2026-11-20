@@ -37,7 +37,7 @@ Requirements: Python 3 with `pandas`, `numpy`, `scipy`, `geopandas`, `shapely` a
 
 1. Estimation: run `analysis/run_all.sh` from the `analysis/` folder. The scripts in `checks/` are run from the same folder with `PYTHONPATH=.`.
 2. Tables: `python3 tables/gen_tables.py` reads `results/` and writes the tables to `paper/latex/`. No number in the tables is typed by hand.
-3. Paper: `bash paper/latex/run.sh` builds the version without the instrument (`paper_noiv.pdf`) and the version with it (`paper_iv.pdf`).
+3. Paper: `bash paper/latex/run.sh` builds the paper (`paper.pdf`).
 
 Steps 2 and 3 run with the files in this repository. Step 1 also needs the tax panels described below.
 
