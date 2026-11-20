@@ -1,0 +1,7 @@
+R,zone,cells_in_treatment_table,cells_with_data_used,cells_on_paths_used,never_treated_used,stack_rows,catchments_among_used,catchments_among_path_cells,n_z
+1500,all,1741,788,229,559,36288,63,31,229
+1500,centre,668,396,151,245,16512,43,22,151
+1500,periphery,1073,374,66,308,11880,30,11,66
+1000,all,2048,1040,205,835,52560,84,40,205
+1000,centre,868,617,172,445,28764,66,33,172
+1000,periphery,1180,417,33,384,14220,30,10,33

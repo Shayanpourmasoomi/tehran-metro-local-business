@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Do Metro Expansions Change Local Economic Activity? Satellite and Tax Evidence from Tehran"
+type: article
+authors:
+  - family-names: Pourmasoomi
+    given-names: Shayan
+    affiliation: Sharif University of Technology
+  - family-names: Tajrishy
+    given-names: Saeed
+    affiliation: Sharif University of Technology
+date-released: 2026-11-20
+keywords: [public transit, business survival, administrative tax data, night lights, staggered difference-in-differences]

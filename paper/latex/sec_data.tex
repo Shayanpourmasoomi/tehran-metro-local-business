@@ -1,0 +1,48 @@
+\subsection{The Tehran Metro}
+Tehran is a city of about nine million people and is divided into 22 municipal districts. The first metro lines started operating between 1999 and 2001. During the 2000s the network grew mainly around the historic center and along the north--south axis of the city, and by 2014 it had 77 stations. Between 2015 and 2025, 49 new stations opened, most of them as part of the completion of Line 3 and the new Lines 6 and 7. The openings are concentrated in a few years: 8 stations opened in 2015, 10 in 2016, 8 in 2017 and 11 in 2023, and in each of the other years three or fewer stations opened. Figure~\ref{fig:map} shows the cells in our sample and the year in which each of them was first served.
+
+For 40 of the 49 new stations we could find a construction start year or an upper bound for it. These dates are often available only for the whole line, but all of them are in 2015 or earlier. Therefore we cannot estimate a separate effect for the construction period, and nearly all of the pre-opening years in our event studies are construction years.
+
+\begin{figure}[htbp]\centering
+\caption{Treatment Timing of Grid Cells}\label{fig:map}
+\includegraphics[width=0.72\textwidth]{figs/map02_treatment_cohorts.pdf}\\[2pt]
+\notes{Each 500-meter cell is colored by the year in which the first new station (opened in 2015 or later) appeared within 1.5 km of the cell center. Grey cells had a station opened before 2015 within 1.5 km and are dropped from the analysis. White cells never have a station within 1.5 km and are used as controls.}
+\end{figure}
+
+\subsection{Data}
+We divide the city into 2,720 square cells of 500 meters and assign each cell to the municipal district that contains its center. For each of the 126 stations in our list we have the location and the year of opening, for each new station we have its line, and for 32 of the 49 new stations we also have the month of opening.
+
+Our main data source is the administrative record of business tax returns in Tehran from 1392 to 1403 (2013/14 to 2024/25). These returns are filed by individuals who run a business, such as a shop, a workshop or a professional office; registered companies file a different return and are not included. The returns come from an older system (1392--1398) and a newer one (1399--1403), and we link the two through the registration code of each taxpayer. For each business we know in which years it filed a return and the postal code of its registered address. We use one address for each business, its current registered address, in all years. We match the postal codes to coordinates at the neighborhood level. About 92 to 93 percent of businesses are matched, and the location error is roughly 100 to 400 meters.
+
+\begin{table}[htbp]\centering
+\caption{Served and Never-Treated Cells at Baseline}\label{tab:balance}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+ & (1) & (2) & (3) \\
+ & Served & Never treated & Std.\ difference \\
+\midrule
+Business filers in 1392 & 164.5 & 149.1 & 0.10 \\
+$\log(1+\text{filers})$ in 1392 & 4.70 & 4.54 & 0.17 \\
+Night-light radiance, pre-2015 & 50.2 & 45.3 & 0.46 \\
+Population per 250 m pixel & 984 & 829 & 0.40 \\
+Vegetation index (NDVI) & 1,623 & 1,621 & 0.00 \\
+Distance to Imam Khomeini Sq.\ (km) & 8.8 & 11.4 & $-0.69$ \\
+\midrule
+Cells & 350 & 572 & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes}: The sample is the cells with at least ten business filers in 1392 and no station opened before 2015 within 1.5 km. Served cells are those with a new station opened within 1.5 km between 2015 and 2025. Column (3) is the difference in means divided by the square root of the average of the two variances. Radiance is in nW/cm$^2$/sr. Population is from the GHS-POP grid for 2015 (European Commission, Joint Research Centre), averaged over the 250 m pixels in each cell. NDVI is from MODIS MOD13Q1, averaged over 2015--2016 (raw scale). For the cells first served in 2015 and 2016, population and NDVI are measured in the opening years.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Two features of these data are important for our analysis. First, the data do not contain a usable date of registration or closure. We tried three indirect ways to find one (the income reported for the previous year, the year of the business license and the order of registration codes), but none of them could separate old businesses from new ones. Second, an administrative registration campaign in 1400 (2021) increased the number of filers located in the grid from about 370,000 to 481,000, and to 545,000 one year later (Appendix Figure~\ref{fig:desc}). The size of this jump was very different across the city: 16 percent in District 12, the old bazaar district, and 64 percent in District 19 in the south (Appendix Figure~\ref{fig:wave}).
+
+We keep the cells that had at least ten filers in 1392, so that very small counts do not drive the results. After dropping the cells near the old network, 922 cells remain at a radius of 1.5 km. Of these, 350 are served by a new station at some point and 572 are never served. In the estimation we use 858 cells, of which 297 are treated, because the cells first served in 2025 fall outside the tax data and the district adjustment in Section~\ref{sec:strategy} needs at least five control cells in each district.
+
+We also use night lights from the VIIRS satellite. We take the monthly cloud-free composites for 2013--2025, compute the annual mean for each cell, and winsorize it at the 1st and 99th percentiles.
+
+Table~\ref{tab:balance} compares the cells that are served by a new station with the cells that are never served, at baseline. The served cells are 2.6 km closer to the center, brighter and more densely populated. They had a similar number of filers in 1392 (the standardized difference is 0.17 in logs) and the same vegetation cover. So the stations were not placed at random. This is why our analysis relies on changes within cells over time, and why we check how sensitive the results are to these differences.
+

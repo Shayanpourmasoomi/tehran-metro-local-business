@@ -1,0 +1,18 @@
+zone,dropped,post,post_se,n_tr
+all,none (baseline),4.479,1.022,297
+all,Line 3,1.138,1.495,202
+all,Line 4,4.569,1.003,267
+all,Line 5,4.479,0.999,297
+all,Line 6,5.081,1.119,217
+all,Line 7,5.126,1.145,205
+centre,none (baseline),3.735,1.132,183
+centre,Line 3,1.642,1.513,125
+centre,Line 4,3.693,1.128,179
+centre,Line 6,4.144,1.234,140
+centre,Line 7,4.472,1.359,105
+periphery,none (baseline),5.013,2.08,102
+periphery,Line 3,-2.066,0.699,65
+periphery,Line 4,4.996,2.091,78
+periphery,Line 5,5.013,2.036,102
+periphery,Line 6,5.352,2.081,75
+periphery,Line 7,4.983,2.012,88

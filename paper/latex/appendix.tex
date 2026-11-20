@@ -1,0 +1,80 @@
+\section*{Appendix A. Additional Tables}
+
+\begin{table}[htbp]\centering
+\caption{Cells Dropped and Treated by Radius}\label{tab:cells}
+\begin{threeparttable}
+\begin{tabular}{lccl}
+\toprule
+ & (1) & (2) & (3) \\
+Radius & Dropped (old station) & Treated & Largest cohorts (cells) \\
+\midrule
+500 m & 199 & 127 & 2016 (27), 2015 (26), 2023 (24) \\
+1,000 m & 552 & 347 & 2023 (73), 2015 (72), 2017 (59) \\
+1,500 m & 871 & 484 & 2015 (115), 2017 (109), 2023 (103) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes}: The grid has 2,720 cells of 500 m. A cell is treated if a new station (2015--2025) opened within the given radius of its center and no older station is within the same radius. The counts are for the whole grid, before the tax-sample restriction (at least ten filers in 1392), which leaves 350 treated and 572 never-treated cells at 1.5 km.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\input{tab_event}
+\input{tab_loo}
+
+\input{tab_rings}
+
+\input{tab_r1000}
+\input{tab_honest}
+
+\input{tab_ntlrob}
+
+\clearpage
+\section*{Appendix B. Additional Figures}
+
+\begin{figure}[H]\centering
+\caption{Business Filers by Year and Night Lights by Cohort}\label{fig:desc}
+\includegraphics[width=0.85\textwidth]{figs/fig09_descriptives.pdf}\\[2pt]
+\notes{Panel a shows the number of business filers located in the grid in each Iranian calendar year; the orange bars mark 1400 (2021), the year of the registration campaign, and the following years. Panel b shows the mean of $\log(1+\text{radiance})$ for never-treated cells and for cells first served by a new station within 1 km in 2015--16, 2017--19 and 2020--25.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\caption{Size of the 1400 Registration Campaign by District}\label{fig:wave}
+\includegraphics[width=0.85\textwidth]{figs/map05_registration_wave.pdf}\\[2pt]
+\notes{Change in the number of business filers between 1399 and 1400 in each municipal district, in percent.}
+\end{figure}
+
+\ifiv
+\begin{figure}[H]\centering
+\caption{The Straight-Line Instrument}\label{fig:ivmap}
+\includegraphics[width=0.8\textwidth]{figs/map06_instrument.pdf}\\[2pt]
+\notes{Dashed lines are the straight segments between anchor stations (terminals and interchanges) of Lines 3, 6 and 7. Squares are the anchors, with the 1 km area around each one that is dropped. Shaded cells are within 1.5 km of a straight segment. Dotted lines are the planned but unbuilt segments used as a placebo, and solid lines are the actual routes.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\caption{Straight-Line Instrument and Placebo Lines}\label{fig:ri}
+\includegraphics[width=0.92\textwidth]{figs/fig05_iv_randomisation_inference.pdf}\\[2pt]
+\notes{Panel a shows the reduced form and IV estimates with 95 percent intervals. Panels b and c show the whole-city reduced form in 200 draws in which all segments are shifted sideways by 3 to 5 km (b) or by 1.5 to 3 km (c); the vertical line is the actual estimate.}
+\end{figure}
+\fi
+
+\begin{figure}[H]\centering
+\caption{Fixed-Base Event Study and Sensitivity to Parallel Trends}\label{fig:honest}
+\includegraphics[width=\textwidth]{figs/fig10_honestdid.pdf}\\[2pt]
+\notes{Panel a shows the whole-city event study with fixed base year $e=-1$, which is the input of Table~\ref{tab:honest}. Panels b and c show the robust 95 percent confidence sets for the average effect over $e=0,\dots,6$ as functions of $\bar M$ and $M$; the dashed line marks the breakdown value.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\caption{Event Study: Night Lights}\label{fig:ntl}
+\includegraphics[width=0.75\textwidth]{figs/fig02_event_study_night_lights.pdf}\\[2pt]
+\notes{Coefficients and 95 percent intervals for $100\times\log(1+\text{radiance})$, $R=1$ km, full grid, with the estimator in Panel A of Table~\ref{tab:ntl}. The center is the area within 11 km of Imam Khomeini Square.}
+\end{figure}
+
+\clearpage
+\section*{Appendix C. Data Construction}
+
+\paragraph{Incumbent groups.} For each base year from 1392 to 1402, we count in every cell and year the number of businesses whose first return is in or before the base year and who file in that year. The outcome for cohort $g$ uses the base year $g-1$ (converted to the Iranian calendar). These counts are built from the microdata in a separate step, and the analysis itself uses only the cell-level counts.
+
+\paragraph{Night lights.} We extract the annual mean radiance of each cell from the VIIRS monthly cloud-free composites (2013--2025) through Google Earth Engine, and winsorize it at the 1st and 99th percentiles of the cell-year distribution.
+
+\paragraph{Baseline covariates.} The baseline covariates are night-light radiance before 2015, the distance from the cell center to Imam Khomeini Square, population from the GHS-POP grid for 2015 (European Commission, Joint Research Centre; mean over 250 m pixels), the vegetation index from MODIS MOD13Q1 (mean of 2015--2016) and the number of filers in 1392. All of them are extracted through Google Earth Engine. They are used in the balance table, the doubly robust estimator and the propensity trimming. Population and NDVI are measured in 2015--2016, which is the opening period for the 2015 and 2016 cohorts.

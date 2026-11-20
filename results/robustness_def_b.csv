@@ -1,0 +1,63 @@
+test,zone,post,post_se,pre,pre_se,simple,simple_se,n_tr,note
+baseline,all,4.479,1.022,0.182,0.374,2.844,0.7,297,
+baseline,centre,3.735,1.132,-0.137,0.495,3.203,0.943,183,
+baseline,periphery,5.013,2.08,0.493,0.682,1.592,1.045,102,
+base_period_g-2,all,5.376,1.203,0.441,0.312,3.263,0.84,297,incumbents = firms present by g-2
+base_period_g-2,centre,3.677,1.349,0.283,0.463,3.227,1.12,183,incumbents = firms present by g-2
+base_period_g-2,periphery,5.704,2.106,0.204,0.497,1.734,1.126,102,incumbents = firms present by g-2
+first_full_year,all,4.168,1.141,0.2,0.347,2.651,0.64,297,
+first_full_year,centre,3.931,1.277,-0.159,0.403,3.2,0.857,183,
+first_full_year,periphery,3.389,2.334,0.586,0.649,0.908,0.917,102,
+half_year_rule,all,4.36,1.044,0.082,0.367,2.654,0.692,297,
+half_year_rule,centre,3.374,1.144,-0.395,0.445,2.595,0.927,183,
+half_year_rule,periphery,5.252,2.098,0.499,0.694,1.737,0.985,102,
+donut_R_to_R+1km,all,5.965,1.415,0.421,0.488,3.313,0.965,193,
+donut_R_to_R+1km,centre,9.453,1.883,-1.188,0.618,8.033,1.705,89,
+donut_R_to_R+1km,periphery,4.773,2.228,1.265,0.799,1.044,1.153,84,
+cluster_catchment,all,4.479,1.652,0.182,0.356,2.844,1.005,297,"73 clusters, wild bootstrap Webb"
+cluster_catchment,centre,3.735,1.853,-0.137,0.299,3.203,1.301,183,"56 clusters, wild bootstrap Webb"
+cluster_catchment,periphery,5.013,1.932,0.493,0.678,1.592,1.108,102,"33 clusters, wild bootstrap Webb"
+cluster_line,all,4.479,0.523,0.182,0.256,2.844,0.411,297,"50 clusters, wild bootstrap Webb"
+cluster_line,centre,3.735,0.541,-0.137,0.228,3.203,0.426,183,"41 clusters, wild bootstrap Webb"
+cluster_line,periphery,5.013,0.874,0.493,0.735,1.592,0.976,102,"25 clusters, wild bootstrap Webb"
+leave_line_out_L3,all,3.622,1.221,-0.049,0.357,1.664,0.686,212,
+leave_line_out_L4,all,4.482,1.031,0.173,0.388,2.865,0.716,296,
+leave_line_out_L6,all,4.659,1.063,0.211,0.459,3.593,0.786,239,
+leave_line_out_L7,all,5.127,1.188,0.292,0.419,2.79,0.808,219,
+leave_cohort_out_2015,all,5.016,1.04,0.059,0.372,2.22,0.647,230,
+leave_cohort_out_2016,all,3.486,1.089,0.036,0.345,2.226,0.692,276,
+leave_cohort_out_2017,all,5.313,1.174,0.275,0.403,2.872,0.734,232,
+leave_cohort_out_2019,all,4.776,1.025,0.357,0.396,3.079,0.709,273,
+leave_cohort_out_2020,all,4.442,1.04,0.017,0.356,2.788,0.72,290,
+leave_cohort_out_2021,all,4.586,1.033,0.006,0.392,3.076,0.729,271,
+leave_cohort_out_2022,all,4.406,0.991,0.453,0.404,2.691,0.704,284,
+leave_cohort_out_2023,all,4.609,1.034,0.302,0.565,3.922,0.872,223,
+leave_line_out_L3,periphery,9.976,3.343,0.114,0.754,0.673,1.028,71,
+leave_line_out_L6,periphery,5.352,2.081,0.307,0.817,3.181,1.135,75,
+leave_line_out_L7,periphery,4.996,1.999,0.59,0.726,1.569,1.058,94,
+leave_cohort_out_2015,periphery,8.306,2.306,0.416,0.715,1.076,0.95,82,
+leave_cohort_out_2016,periphery,3.624,2.32,0.1,0.591,0.962,1.015,96,
+leave_cohort_out_2017,periphery,4.709,2.281,0.424,0.689,1.264,1.041,97,
+leave_cohort_out_2021,periphery,5.228,2.081,0.29,0.67,1.717,1.063,95,
+leave_cohort_out_2023,periphery,5.488,2.176,3.817,3.211,4.825,1.992,38,
+overlap_trim_0.1_0.9,all,4.522,1.007,0.194,0.375,2.864,0.688,296,dropped 397 cells
+overlap_trim_0.1_0.9,centre,4.653,1.205,-0.194,0.499,3.859,0.989,183,dropped 54 cells
+overlap_trim_0.1_0.9,periphery,5.013,2.045,0.493,0.714,1.592,1.011,102,dropped 349 cells
+doubly_robust_covariates,all,4.395,1.07,0.754,0.402,,,483,"cell bootstrap 99; covariates: baseline NTL, distance to centre, population, NDVI, filers 1392"
+doubly_robust_covariates,centre,4.244,1.253,0.725,0.899,,,296,"cell bootstrap 99; covariates: baseline NTL, distance to centre, population, NDVI, filers 1392"
+doubly_robust_covariates,periphery,5.506,3.234,0.898,0.726,,,187,"cell bootstrap 99; covariates: baseline NTL, distance to centre, population, NDVI, filers 1392"
+ring_0-500_ctrl>2000,all,3.342,3.636,-0.275,0.59,1.3,1.989,31,
+ring_500-1000_ctrl>2000,all,3.519,2.078,-0.228,0.561,1.944,1.365,81,
+ring_1000-1500_ctrl>2000,all,5.445,1.434,-0.189,0.552,3.66,1.058,114,
+ring_1500-2000_ctrl>2000,all,4.571,1.274,0.276,0.49,3.304,1.019,131,
+ring_0-500_ctrl>2000,centre,3.804,4.302,-0.306,0.821,3.019,3.816,16,
+ring_500-1000_ctrl>2000,centre,4.548,2.241,-1.84,0.661,4.685,1.908,42,
+ring_1000-1500_ctrl>2000,centre,6.593,1.767,-1.876,0.668,5.494,1.57,71,
+ring_1500-2000_ctrl>2000,centre,4.61,1.504,-0.798,0.626,4.217,1.339,81,
+ring_0-500_ctrl>2000,periphery,7.903,0.943,-0.454,0.887,0.963,1.478,14,
+ring_500-1000_ctrl>2000,periphery,4.279,5.68,0.39,1.008,0.508,2.223,34,
+ring_1000-1500_ctrl>2000,periphery,6.46,2.767,0.821,0.933,2.953,1.294,39,
+ring_1500-2000_ctrl>2000,periphery,8.641,2.561,0.556,0.763,4.759,1.685,47,
+common_sample_1399_1403,all,1.382,0.967,-1.388,1.233,0.547,0.725,113,
+common_sample_1399_1403,centre,4.784,1.843,-5.786,1.895,4.066,1.269,30,
+common_sample_1399_1403,periphery,-0.353,1.524,-0.498,1.416,-0.305,1.021,71,

@@ -1,0 +1,28 @@
+\begin{table}[htbp]\centering
+\caption{Straight-Line Instrument}\label{tab:iv}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+ & (1) & (2) & (3) \\
+ & Whole city & Center & Periphery \\
+\midrule
+IV estimate & 5.2\sym{***} & 5.7\sym{***} & 4.9\sym{***} \\
+ & (1.2) & (1.4) & (1.9) \\
+ & [2.1] & [2.6] & [2.6] \\[3pt]
+Reduced form & 3.8\sym{***} & 4.2\sym{***} & 3.4\sym{***} \\
+ & (0.8) & (1.1) & (1.2) \\[3pt]
+First stage & 0.73\sym{***} & 0.73\sym{***} & 0.68\sym{***} \\
+ & (0.03) & (0.03) & (0.04) \\
+\midrule
+First-stage $F$-statistic & 837 & 593 & 253 \\
+Placebo lines, $p$-value & 0.010 & 0.025 & 0.343 \\
+Cells on straight paths & 229 & 151 & 66 \\
+Cells & 788 & 396 & 374 \\
+Observations & 36,288 & 16,512 & 11,880 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes}: The dependent variable and sample are as in Table~\ref{tab:main}, with incumbents defined by the year before each segment opened. The instrument is an indicator for a cell within 1.5 km of a straight segment between the terminals and interchanges of Lines 3, 6 and 7, switched on in the year the segment opened; cells on a straight path are compared with the cells that are not on any path, and cells within 1 km of an anchor station are dropped. Observations are stacked cell-year-cohort. The first-stage $F$-statistics with catchment clustering are 403, 299, 406. The placebo $p$-value is the share of 200 draws, with all segments shifted sideways by 3 to 5 km, whose reduced form is at least as large as the actual one. Standard errors clustered by cell in parentheses and by station catchment (wild bootstrap) in brackets. Stars refer to the standard errors in parentheses. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

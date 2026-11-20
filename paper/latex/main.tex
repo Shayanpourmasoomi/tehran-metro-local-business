@@ -1,0 +1,67 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs,graphicx,amsmath,amssymb,float,array,threeparttable,xcolor,multirow}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[bottom]{footmisc}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage[section]{placeins}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+% ---------------------------------------------------------------------------
+% Version switch. Default = version without the instrument.
+% Version with the instrument:  pdflatex "\def\withiv{1}\input{main}"
+% ---------------------------------------------------------------------------
+\newif\ifiv
+\ifdefined\withiv\ivtrue\else\ivfalse\fi
+% ---- journal-style headings: I. INTRODUCTION, I.A. Subsection
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
+\titleformat{\section}{\normalfont\centering\scshape}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+% ---- journal-style floats: TABLE I / FIGURE I
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thefigure}{\Roman{figure}}
+\captionsetup[table]{labelsep=newline,justification=centering,font={normalsize,sc},labelfont={normalfont,sc},skip=4pt}
+\captionsetup[figure]{labelsep=newline,justification=centering,font={normalsize,sc},labelfont={normalfont,sc},skip=4pt}
+\AtBeginEnvironment{threeparttable}{\small}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\se}[1]{(#1)}
+\newcommand{\sym}[1]{\rlap{$^{#1}$}}
+\newcommand{\notes}[1]{\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: #1\end{minipage}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\title{\textsc{Do Metro Expansions Change Local Economic Activity?\\ Satellite and Tax Evidence from Tehran}}
+\author{Shayan Pourmasoomi\thanks{Graduate School of Management and Economics. Email: shayan.masoomi77@sharif.edu.}\\[2pt]{\normalsize Sharif University of Technology}
+\and Saeed Tajrishy\thanks{Graduate School of Management and Economics. Email: s.tajrishy@sharif.edu.}\\[2pt]{\normalsize Sharif University of Technology}}
+\date{Draft, November 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}\noindent\input{sec_abstract}\end{abstract}
+\noindent\textit{JEL Codes}: R41, R12, O18, H54.\\
+\noindent\textit{Keywords}: public transit, business survival, administrative tax data, night lights, staggered difference-in-differences.
+\thispagestyle{empty}
+\newpage
+\doublespacing
+\section{Introduction}\label{sec:intro}\input{sec_intro}
+\section{Setting and Data}\label{sec:data}\input{sec_data}
+\section{Measuring Local Business Activity}\label{sec:outcome}\input{sec_outcome}
+\section{Empirical Strategy}\label{sec:strategy}\input{sec_strategy}
+\section{Results}\label{sec:results}\input{sec_results}
+\section{Robustness}\label{sec:robust}\input{sec_robust}
+\section{What Night Lights Show}\label{sec:ntl}\input{sec_ntl}
+\section{Discussion and Conclusion}\label{sec:conclusion}\input{sec_conclusion}
+\singlespacing
+\bibliographystyle{apalike}
+\bibliography{refs}
+\clearpage
+\appendix
+\renewcommand{\thetable}{A.\Roman{table}}\setcounter{table}{0}
+\renewcommand{\thefigure}{B.\Roman{figure}}\setcounter{figure}{0}
+\input{appendix}
+\end{document}

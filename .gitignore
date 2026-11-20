@@ -1,0 +1,13 @@
+# confidential tax panels (not public)
+panel/
+# LaTeX build files
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.toc
+paper/latex/paper_*.pdf
+# Python
+__pycache__/
+*.pyc
