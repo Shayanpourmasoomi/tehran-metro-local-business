@@ -30,7 +30,7 @@ The unit is a cell of 500 meters. Stations that open in the same year are compar
 
 ## The paper
 
-The [draft of November 2026 (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansions_Tehran.pdf) is in `paper/`, and its text is being revised. The code, estimates, tables and figures in the other folders belong to the revision of December 2026 and differ from that draft in four ways. The list of stations has been completed and corrected. The main distance to a station is one kilometer, with one and a half kilometers as a check. The returns of registered companies, quarterly value added tax returns and payroll lists have been added. Night light has been rebuilt from the NOAA yearly composites and from NASA's Black Marble. The repository as it stood with the draft, including the code behind it, is kept under the tag [`november-2026`](https://github.com/Shayanpourmasoomi/tehran-metro-local-business/tree/november-2026).
+The [draft of November 2026 (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansions_Tehran.pdf) is in `paper/`, and its text is being revised. The code, estimates, tables and figures in the other folders belong to the revision of December 2026 and differ from that draft in four ways. The list of stations has been completed and corrected. The main distance to a station is one kilometer, with one and a half kilometers as a check. The returns of registered companies, quarterly value added tax returns and payroll lists have been added. Night light has been rebuilt from the NOAA yearly composites and from NASA's Black Marble. The repository as it stood with the draft, including the code behind it, [can be opened here](https://github.com/Shayanpourmasoomi/tehran-metro-local-business/tree/d34389da97ba90b90c980aee997731a9b2504713).
 
 ## Contents
 
