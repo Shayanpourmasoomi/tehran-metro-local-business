@@ -1,0 +1,17 @@
+\begin{table}[tbp]\centering
+\caption{Places on Planned Lines That Have Not Opened}\label{tab:tabB13_planned}
+\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lr@{\hspace{1.5em}}rcccr@{\hspace{1.5em}}rccc}
+\toprule
+ & \multicolumn{5}{c}{Station within 1 km} & \multicolumn{5}{c}{Station within 1.5 km} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+ & Effect & (s.e.) & Before, $p$ & Served & Cells & Effect & (s.e.) & Before, $p$ & Served & Cells \\
+\midrule
+Baseline & 3.89\sym{***} & (1.16) & 0.582 & 228 & 747 & 4.07\sym{***} & (1.05) & 0.190 & 307 & 826 \\
+Planned lines as comparison & 3.16\sym{**} & (1.30) & 0.459 & 212 & 514 & 3.39\sym{***} & (0.95) & 0.049 & 307 & 689 \\
+Planned lines, as if served & $-$1.23 & (1.22) & 0.923 & 217 & 413 & 0.11 & (1.78) & 0.537 & 206 & 334 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: Places on planned lines are never served cells within 1 km (left) or 1.5 km (right) of the planned routes of Lines 8 to 11, read from a network map of the metro company. The second row follows Table~\ref{tab:tab2_main}, column (1), with only these cells as comparison. The third row compares them with the other never served cells of their district, as if they had been served in the years in which the real stations opened. Served gives the number of served cells, and in the third row the number of cells on planned lines. Standard errors in parentheses come from a cluster bootstrap with 4,999 draws and are the larger of those clustered by station catchment and by cell. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.\end{minipage}
+\end{table}

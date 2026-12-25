@@ -33,6 +33,10 @@ All files here are public. Coordinates `x` and `y` are in meters (UTM zone 39N, 
 
 The straight segments between the fixed points of Lines 3, 6 and 7, with their end points. The fixed points are the ends of each line and the stations that it shares with another line. Ayatollah Kashani is where the extension of Line 4 that is under construction meets Line 6, and Meydan-e San'at was the northern end of Line 7 until 2023. `year` is the year in which the line opened along that stretch. On the first three rows, where trains of Line 3 already ran before 2015, it is the year of the first new station.
 
+## planned_lines.csv, one row per piece of a route (Lines 8 to 11)
+
+The planned routes of the four lines that had not opened by the end of the tax data, traced from a network map of the metro company and placed on real coordinates with 20 running stations. The typical error of a position is about 200 meters.
+
 ## night_lights.csv, one row per cell and year (2013 to 2025)
 
 | Column | Meaning | Source |

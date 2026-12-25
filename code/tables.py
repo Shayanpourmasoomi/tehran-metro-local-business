@@ -413,6 +413,21 @@ def checks():
           'The rows on differences before the opening give the mean of the last three or five yearly coefficients before the opening, and the effect that is left when this yearly difference is assumed to go on through years 0 to 5. Served gives the number of served cells. ' + STARS, size='footnotesize', gap='3.0pt')
 
 
+def planned():
+    t = read('planned_lines')
+    names = [('Baseline', 'Baseline'), ('Compared with planned lines', 'Planned lines as comparison'), ('Planned lines as if opened', 'Planned lines, as if served')]
+    body = []
+    for item in names:
+        q = [one(t, radius=r, version=item[0]) for r in (1000, 1500)]
+        body.append(line(item[1], *[x for p in q for x in (est(p.estimate, p.se), err(p.se), pval(p.pre_p), num(p.treated, 0), num(p.cells, 0))]))
+    write('tabB13_planned', 'Places on Planned Lines That Have Not Opened', 'l' + (PAIR + 'ccc') * 2,
+          [line('', r'\multicolumn{5}{c}{Station within 1 km}', r'\multicolumn{5}{c}{Station within 1.5 km}'), r'\cmidrule(lr){2-6}\cmidrule(lr){7-11}',
+           line('', *['Effect', '(s.e.)', 'Before, $p$', 'Served', 'Cells'] * 2)], body,
+          'Places on planned lines are never served cells within 1 km (left) or 1.5 km (right) of the planned routes of Lines 8 to 11, read from a network map of the metro company. The second row follows Table~\\ref{tab:tab2_main}, column (1), with only these cells as comparison. '
+          'The third row compares them with the other never served cells of their district, as if they had been served in the years in which the real stations opened. '
+          'Served gives the number of served cells, and in the third row the number of cells on planned lines. ' + ERRORS + ' ' + STARS, size='footnotesize', gap='2.8pt')
+
+
 def light_versions():
     t = read('night_lights')
     t = t[t.cells_used != 'tax sample']
@@ -430,7 +445,7 @@ def light_versions():
 
 
 ALL = (balance, main, instrument, who, firms, lights, stations, straight_lines, yearly, versions, early, instrument_versions, company_versions, others, per_hundred, light_versions,
-       groups, rings, checks)
+       groups, rings, checks, planned)
 
 if __name__ == '__main__':
     for table in ALL:
