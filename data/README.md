@@ -27,11 +27,11 @@ All files here are public. Coordinates `x` and `y` are in meters (UTM zone 39N, 
 | `in_operation_from` | Date from which the station was in lasting operation. It differs from the first opening only on Line 7, which closed on 30 October 2017 and came back in steps from July 2018 |
 | `year_in_operation` | Year of that date |
 | `in_city` | 1 if the station lies in one of the 2,720 cells of the city. The paper counts these: 70 opened before 2015 and 57 from 2015 to 2024 |
-| `source` | Source of the date. Where a second source is named, the date in the chronology of UrbanRail.Net was checked against it |
+| `source` | For the stations opened from 2015 to 2024 in the city, the source against which the year of opening in the chronology of UrbanRail.Net was checked. For the others, the source of the date |
 
-## straight_lines.csv, one row per segment (19)
+## straight_lines.csv, one row per segment (20)
 
-The straight segments that join neighboring terminals and interchange stations of Lines 3, 6 and 7, with their end points and the year in which the real line opened along that stretch.
+The straight segments between the fixed points of Lines 3, 6 and 7, with their end points. The fixed points are the ends of each line and the stations that it shares with another line. Ayatollah Kashani is where the extension of Line 4 that is under construction meets Line 6, and Meydan-e San'at was the northern end of Line 7 until 2023. `year` is the year in which the line opened along that stretch. On the first three rows, where trains of Line 3 already ran before 2015, it is the year of the first new station.
 
 ## night_lights.csv, one row per cell and year (2013 to 2025)
 

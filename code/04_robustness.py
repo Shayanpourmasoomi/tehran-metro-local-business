@@ -32,13 +32,16 @@ for r, g in NEW.items():
     add(r, 'comparison', 'Same district and size class', run(group=city.district * 10 + size))
     add(r, 'comparison', 'Same district, equally bright before', run(group=city.district * 10 + np.digitize(start, cut)))
     add(r, 'comparison', 'Same tax office', run(group=office))
+    # the same comparison for the served cells of the main estimate only
+    enough = np.bincount(city.district[IN_SAMPLE & np.isnan(g)], minlength=city.district.max() + 1) >= s.MIN_CONTROLS
+    add(r, 'comparison', 'Same tax office, served cells of the baseline', run(np.where((g > 0) & ~enough[city.district], -1.0, g), group=office))
     add(r, 'comparison', 'Same distance to the centre', run(group=bands(city.km, 10)))
     for k in (10, 20, 40):
         add(r, 'comparison', f'{k} nearest never served cells', nearest(staying, g, city, IN_SAMPLE, YEARS, k))
     add(r, 'comparison', 'Never served cells more than 2 km away', run(served(city, r, clear=2000)))
     add(r, 'controls', 'Starting conditions as controls', doubly_robust(staying, g, city, IN_SAMPLE, YEARS, controls))
     # leaving out stations
-    for line in (1, 3, 4, 6, 7):
+    for line in (3, 4, 6, 7):                # the lines with new stations in the city
         add(r, 'line', f'Without Line {line}', run(served(city, r, drop=[line])))
     for line in (3, 6, 7):
         add(r, 'line only', f'Line {line} only', run(served(city, r, only=[line])))

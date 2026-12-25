@@ -54,6 +54,9 @@ save([dict(year=y, before_2015=int(st.old.sum()), new=int(((st.old == 0) & (st.y
 save([dict(tax_year=int(y), individuals=int(individuals.filers[:, j].sum()),
            companies=int(companies.filers[:, y - s.FIRST_COMPANY].sum()) if y >= s.FIRST_COMPANY else np.nan)
       for j, y in enumerate(individuals.years)], 'filers_by_year')
+# share of the filers of one year that file again in the next; the returns of 1399 come from a new system
+save([dict(tax_year=int(y), file_again=100 * individuals.number(int(y), 'filing')[:, j + 1].sum() / individuals.number(int(y), 'filing')[:, j].sum())
+      for j, y in enumerate(individuals.years[:-1])], 'filing_again')
 j = 1399 - s.FIRST
 save([dict(district=k, growth=100 * (individuals.filers[city.district == k, j + 1].sum()
                                      / individuals.filers[city.district == k, j].sum() - 1)) for k in range(1, 23)],

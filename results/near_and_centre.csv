@@ -1,0 +1,9 @@
+radius,near_earlier_network,centre,served
+1000,True,True,179
+1000,True,False,8
+1000,False,True,88
+1000,False,False,60
+1500,True,True,154
+1500,True,False,10
+1500,False,True,133
+1500,False,False,98

@@ -244,7 +244,7 @@ def instrument():
     ax.set_anchor('N')
     ax = axes[1]
     v = moved[moved.radius == s.R_MAIN].reduced
-    real = t[(t.radius == s.R_MAIN) & (t.outcome == 'still filing') & (t.years == 'all after') & t.lines.isna() & t.comparison.isna()].iloc[0]
+    real = t[(t.radius == s.R_MAIN) & (t.outcome == 'still filing') & (t.years == 'all after') & t.lines.isna() & t.comparison.isna() & t.drawn.isna()].iloc[0]
     ax.hist(v, bins=np.arange(-4, 4.4, .4), color='#C9CED6', edgecolor='white', lw=.5)
     ax.axvline(real.reduced, color=OCHRE, lw=1.6)
     ax.annotate(f'True lines:\n{real.reduced:.1f}', (real.reduced, ax.get_ylim()[1] * .93), xytext=(-5, 0), textcoords='offset points',

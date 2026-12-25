@@ -115,7 +115,7 @@ def instrument():
     t, m, d = read('instrument'), read('main'), read('instrument_distance')
     body = []
     for radius, title in ((1000, 'Panel A. Station within 1 km'), (1500, 'Panel B. Station within 1.5 km')):
-        q = one(t[t.lines.isna() & t.comparison.isna()], radius=radius, outcome='still filing', years='all after')
+        q = one(t, radius=radius, outcome='still filing', years='all after', lines=None, comparison=None, drawn=None)
         c = one(m, radius=radius, outcome='still filing', years='0 to 5')
         body += [rf'\multicolumn{{5}}{{l}}{{\textit{{{title}}}}} \\',
                  line(r'\quad Effect', est(c.estimate, c.se), est(q.reduced, q.reduced_se), est(q.first_stage, q.first_stage_se), est(q.estimate, q.se)),
@@ -132,8 +132,8 @@ def instrument():
     write('tab3_instrument', 'Straight Lines as an Instrument for the Route', 'lcccc',
           [line('', '(1)', '(2)', '(3)', '(4)'), line('', 'Comparison', 'Reduced form', 'First stage', 'Instrument')], body,
           'In panels A and B the outcome is as in Table~\\ref{tab:tab2_main}, column (1), which column (1) repeats. The instrument is one for cells within the stated distance of a straight line between two neighboring terminals or '
-          'interchange stations of Lines 3, 6 and 7, from the year in which the line opened along that stretch. Columns (2) and (3) compare cells on a line with cells of the same district on no line, averaged over all years after that date; column (4) is their ratio. '
-          'Cells within 1 km of a terminal or interchange station and cells near a station opened before 2015 are left out. In panel C the outcome is the share of the businesses of 1392 that still file in each year from 1393 to 1403, '
+          'interchange stations of Lines 3, 6 and 7, from the year in which the line opened along that stretch (Appendix Table~\\ref{tab:tabA2_lines}). Columns (2) and (3) compare cells on a line with cells of the same district on no line, averaged over all years after that date; column (4) is their ratio. '
+          'Cells within 1 km of a terminal or interchange station and cells near a station opened before 2015 are left out. The cells on no line may have a station or not, which is why there are more cells than in column (1), and panel B has fewer because more places lie within its wider distance of a station from before 2015. In panel C the outcome is the share of the businesses of 1392 that still file in each year from 1393 to 1403, '
           'the regressor is the change since 1392 in the log distance to the nearest open station, the instrument is the same change for the nearest open straight line, and district by year averages are removed; cells within 1 km of a terminal or interchange station are again left out, and the effect is in percent of the average share. '
           'The shifted lines $p$ value is the share of 500 sets of lines, all moved sideways by 3 to 5 km, whose reduced form is at least as far from the average as the true one. ' + ERRORS.replace('4,999 draws', '4,999 draws (999 in panel C)') + ' ' + STARS)
 
@@ -202,7 +202,9 @@ def lights():
         q = [one(t, cells_used=used, version=version, series=k) for k in ((['businesses'] if businesses else []) + ['noaa', 'nasa'])]
         gap = [] if businesses else ['']
         n = q[0].treated if not pd.isna(q[0].treated) else q[0].on_line
-        return [line(rf'\quad {name}', *gap, *[est(x.estimate, x.se) for x in q], num(n, 0)), line('', *gap, *[err(x.se) for x in q], '')]
+        return [line(rf'\quad {name}', *gap, *[est(x.estimate, x.se) for x in q], num(n, 0)), line('', *gap, *[err(x.se) for x in q], ''),
+                line(r'\quad\quad Test before opening, $p$', *gap, *[pval(x.pre_p) for x in q], '')]
+    wide = [one(t, cells_used='all, no station within 1.5 km', version='Same district, equally bright', series=k) for k in ('noaa', 'nasa')]
     body = [r'\multicolumn{5}{l}{\textit{Panel A. The cells of the tax sample}} \\', *row('Same district', 'tax sample', 'Same district', True),
             *row('Same district, equally bright before', 'tax sample', 'Same district, equally bright', True), r'\addlinespace[3pt]',
             r'\multicolumn{5}{l}{\textit{Panel B. All cells of the city}} \\', *row('Same district', 'all', 'Same district', False),
@@ -218,11 +220,25 @@ def lights():
           [line('', '(1)', '(2)', '(3)', '(4)'), line('', 'Businesses', 'Light,', 'Light,', 'Served'), line('', 'still filing', 'NOAA', 'NASA', 'cells')], body,
           'Panels A and B show the effect of a new station within 1 km on the outcome of Table~\\ref{tab:tab2_main}, column (1), and on $100\\times\\log$ of the mean night light of the cell, years 0 to 5. NOAA is the yearly composite without outliers and background light, '
           'NASA the mean of the clear nights in the Black Marble series. Equally bright compares cells of the same district and the same fifth of light in 2013 and 2014. Starting conditions are light in 2013 and 2014, distance to the center, population and vegetation. '
-          'In panel B a never served cell has no station within 1 km. Panel C gives the percent difference in light that goes with ten percent more individual filers, 2013 to 2024, within districts and years, in cells with at least ten filers in every year; column (4) then counts all cells. '
+          'Light is seen everywhere, so in panel B every cell of the city takes part and a never served cell is one with no station within 1 km. With the 1.5 km of the tax results the two estimates for equally bright places are '
+          + ' and '.join(f'{num(x.estimate)} {err(x.se)}' for x in wide) + '. The test before opening is the joint test of the three yearly differences before the opening. Panel C gives the percent difference in light that goes with ten percent more individual filers, 2013 to 2024, within districts and years, in cells with at least ten filers in every year; column (4) then counts all cells. '
           + ERRORS.replace('Standard errors in parentheses come', 'Standard errors in parentheses are clustered by station catchment in panel C. In panels A and B they come').replace('4,999 draws', '4,999 draws (299 with starting conditions)') + ' ' + STARS)
 
 
 # ---------------------------------------------------------------- tables of the appendix
+def straight_lines():
+    t = pd.read_csv(s.DATA / 'straight_lines.csv')
+    body, last = [], None
+    for q in t.itertuples():
+        if last not in (None, q.line):
+            body.append(r'\addlinespace[3pt]')
+        body.append(line(str(q.line), q.start, q.end, str(q.year)))
+        last = q.line
+    write('tabA2_lines', 'The Straight Segments of the Instrument', 'cllc', [line('Line', 'From', 'To', 'Year')], body,
+          "The fixed points are the ends of each line and the stations that it shares with another line. Ayatollah Kashani is where the extension of Line 4 that is under construction meets Line 6, and Meydan-e San'at was the northern end of Line 7 until 2023. "
+          'The year is the calendar year in which the line opened along that stretch. On the parts of Line 3 in the first three rows trains had already run since 2012 or 2014, and the year is that of their first new station.', size='footnotesize')
+
+
 def stations():
     t = pd.read_csv(s.DATA / 'stations.csv')
     t = t[(t.old == 0) & (t.year_in_operation <= 2024) & (t.in_city == 1)].sort_values(['line', 'in_operation_from'])
@@ -230,10 +246,10 @@ def stations():
     half = (len(cells) + 1) // 2
     body = [line(*a, '', *b) for a, b in zip(cells[:half], cells[half:] + [[''] * 4] * (2 * half - len(cells)))]
     twice = t[(t.first_opening != t.in_operation_from)]
-    second = int((t.source != 'urbanrail.net').sum())
+    assert (t.source != 'urbanrail.net').all()                     # every date has a second source
     write('tabA1_stations', 'New Stations in the City, 2015 to 2024', '@{}lcccclccc@{}',
           [line(*['Station', 'Line', 'Opened', 'Tax year'], '', *['Station', 'Line', 'Opened', 'Tax year'])], body,
-          f'An interchange station is counted once. Four stations that opened outside the city in these years are not listed: Shahr-e Aftab, Imam Khomeini Airport, Parand and Garmdareh. None of them is near a cell used in the tax results. Dates are from the chronology of UrbanRail.Net, checked for {second} of the {len(t)} stations against a second source, mostly press reports in Persian. '
+          f'An interchange station is counted once. Four stations that opened outside the city in these years are not listed: Shahr-e Aftab, Imam Khomeini Airport, Parand and Garmdareh. None of them is near a cell used in the tax results. Dates are from the chronology of UrbanRail.Net, and the year of each of the {len(t)} stations was checked against a second source, mostly press reports in Persian. '
           'The tax year is the Iranian year that begins in the calendar year of the opening. Line 7 opened in June 2017, closed on 30 October 2017 and came back in steps from July 2018, and its stations count from the date on which they were in lasting operation; '
           f'{["", "one", "two", "three", "four", "five", "six", "seven", "eight"][len(twice)]} of them ({", ".join(twice.station)}) had first opened between June and September 2017. Two more stations in the city opened in 2025, after the period of the tax data, and cells near them are not used for comparison.', size='footnotesize', gap='3pt')
 
@@ -257,7 +273,8 @@ def yearly():
 
 def versions():
     t = read('robustness')
-    names = {'Same distance to the centre': 'Same distance to the center', 'Never served cells more than 2 km away': 'More than 2 km from any station'}
+    names = {'Same distance to the centre': 'Same distance to the center', 'Never served cells more than 2 km away': 'More than 2 km from any station',
+             'Same tax office, served cells of the baseline': 'Same tax office, same served cells'}
     def rows(blocks):
         out = []
         for block, title in blocks:
@@ -270,11 +287,11 @@ def versions():
             line('', *['Effect', '(s.e.)', 'Before, $p$', 'Served'] * 2)]
     write('tabB2_versions', 'Other Comparison Cells, Windows and Controls', 'l' + (PAIR + 'cc') * 2, head,
           rows((('baseline', 'Baseline'), ('window', 'Other windows'), ('comparison', 'Other comparison cells'), ('controls', 'Controls'))),
-          'Each row changes one part of the specification of Table~\\ref{tab:tab2_main}, column (1). Equally bright refers to fifths of night light in 2013 and 2014, and the distance to the center to ten bands. The tax office is the one that handles most of the individual taxpayers of the cell. With the nearest cells, each served cell is compared with the mean of its 10, 20 or 40 nearest never served cells '
+          'Each row changes one part of the specification of Table~\\ref{tab:tab2_main}, column (1). Equally bright refers to fifths of night light in 2013 and 2014, and the distance to the center to ten bands. The tax office is the one that handles most of the individual taxpayers of the cell. Most tax offices cover several districts, so more served cells find a comparison; the row below it keeps to the served cells of the baseline. With the nearest cells, each served cell is compared with the mean of its 10, 20 or 40 nearest never served cells '
           'and no test before opening is computed. Served gives the number of served cells. ' + STARS, size='footnotesize', gap='3.6pt')
     write('tabB3_leaving_out', 'Leaving Out Lines and Years of Opening', 'l' + (PAIR + 'cc') * 2, head,
           rows((('line', 'Leaving out one line'), ('line only', 'One line alone'), ('opening year', 'Leaving out one year of openings'))),
-          'Specification of Table~\\ref{tab:tab2_main}, column (1). Line 3 opened its new stations mostly in 2015 and 2016 and is the line that we can follow for longest. Served gives the number of served cells. ' + STARS, size='footnotesize')
+          'Specification of Table~\\ref{tab:tab2_main}, column (1). Only the four lines shown opened new stations in the city in these years. Line 3 opened its new stations mostly in 2015 and 2016 and is the line that we can follow for longest. Served gives the number of served cells. ' + STARS, size='footnotesize')
 
 
 def early():
@@ -295,21 +312,30 @@ def early():
 
 def instrument_versions():
     t = read('instrument')
-    rows = [('All lines, all years after opening', dict(outcome='still filing', years='all after', lines=None, comparison=None)),
-            ('All lines, years 0 to 5', dict(outcome='still filing', years='0 to 5', lines=None, comparison=None)),
-            ('Not closed for good', dict(outcome='not closed for good', years='all after', lines=None, comparison=None)),
-            ('Same tax office', dict(outcome='still filing', years='all after', lines=None, comparison='Same tax office')),
-            ('Same distance to the center', dict(outcome='still filing', years='all after', lines=None, comparison='Same distance to the centre')),
-            ('Line 3 alone', dict(outcome='still filing', years='all after', lines='Line 3', comparison=None)),
-            ('Lines 6 and 7 alone', dict(outcome='still filing', years='all after', lines='Lines 6 and 7', comparison=None))]
+    basic = dict(outcome='still filing', years='all after', lines=None, comparison=None, drawn=None)
+    rows = [('All lines, all years after opening', {}), ('All lines, years 0 to 5', dict(years='0 to 5')), ('Not closed for good', dict(outcome='not closed for good')),
+            ('Same tax office', dict(comparison='Same tax office')), ('Same distance to the center', dict(comparison='Same distance to the centre')), None,
+            ('Line 3 alone, all years', dict(lines='Line 3')), ('Line 3 alone, years 0 to 5', dict(lines='Line 3', years='0 to 5')),
+            ('Line 3 alone, years 0 to 3', dict(lines='Line 3', years='0 to 3')),
+            ('Lines 6 and 7 alone, all years', dict(lines='Lines 6 and 7')), ('Lines 6 and 7 alone, years 0 to 5', dict(lines='Lines 6 and 7', years='0 to 5')),
+            ('Lines 6 and 7 alone, years 0 to 3', dict(lines='Lines 6 and 7', years='0 to 3')), None,
+            ('Main railway station, not Mahdiyeh', dict(drawn='Main railway station in place of Mahdiyeh')),
+            ('Older parts of Line 3 dated earlier', dict(drawn='Older parts of Line 3 dated by their first trains')),
+            ('Without the older parts of Line 3', dict(drawn='Without the older parts of Line 3'))]
     body = []
-    for name, where in rows:
-        q = [one(t, radius=r, **where) for r in (1000, 1500)]
+    for row in rows:
+        if row is None:
+            body.append(r'\addlinespace[3pt]')
+            continue
+        name, where = row
+        q = [one(t, radius=r, **{**basic, **where}) for r in (1000, 1500)]
         body.append(line(name, *[x for p in q for x in (est(p.estimate, p.se), err(p.se), num(p.F, 0), pval(p.pre_p), num(p.on_line, 0))]))
     write('tabB5_instrument', 'The Instrument in Other Versions', 'l' + (PAIR + 'ccc') * 2,
           [line('', r'\multicolumn{5}{c}{Station within 1 km}', r'\multicolumn{5}{c}{Station within 1.5 km}'), r'\cmidrule(lr){2-6}\cmidrule(lr){7-11}',
            line('', *['Effect', '(s.e.)', '$F$', 'Before, $p$', 'Cells'] * 2)], body,
-          'Column (4) of Table~\\ref{tab:tab3_instrument}, changing one part at a time. Before gives the $p$ value of the joint test of the three yearly differences before the line opened between cells on a line and cells on no line. Cells is the number of cells on a line. ' + STARS, size='footnotesize', gap='3.2pt')
+          'Column (4) of Table~\\ref{tab:tab3_instrument}, changing one part at a time. Before gives the $p$ value of the joint test of the three yearly differences before the line opened between cells on a line and cells on no line. Cells is the number of cells on a line. '
+          'In the rows by line, cells near the other lines are left out, and years 0 to 5 or 0 to 3 are the first six or four years after the opening. The last three rows concern the parts of Line 3 on which trains ran before 2015 and new stations opened in that year: '
+          'the first takes the main railway station and not Mahdiyeh as the fixed point in the south, the second dates these parts by their first trains, in 2012 and 2014, and the third leaves out the cells near them. ' + STARS, size='footnotesize', gap='2.8pt')
 
 
 def company_versions():
@@ -344,7 +370,7 @@ def others():
           [line('', '', r'\multicolumn{3}{c}{Station within 1 km}', r'\multicolumn{3}{c}{Station within 1.5 km}'), r'\cmidrule(lr){3-5}\cmidrule(lr){6-8}',
            line('Outcome', 'Years', 'Effect', '(s.e.)', '$p$, Holm', 'Effect', '(s.e.)', '$p$, Holm')], body,
           'Effects in percent, or in percentage points a year where stated. The first three rows use the estimator of Table~\\ref{tab:tab2_main}. The same business rows compare the change in the log amount of a business since the year before the opening (for VAT, since the same season of the last year before the quarter of the opening) '
-          'with the change of businesses in never served cells of the same district. The yearly rates use the imputation estimator of \\citet{borusyak2024}, with openings from 2018 for individual filers. Standard errors are clustered by station catchment. '
+          'with the change of businesses in never served cells of the same district. The payroll lists begin in 1400, so the rows built on them cover the stations opened from 2022 to 2024 and at most two years after the opening. The yearly rates use the imputation estimator of \\citet{borusyak2024}, with openings from 2018 for individual filers. Standard errors are clustered by station catchment. '
           'Holm $p$ values correct for the number of outcomes in the column.', size='footnotesize')
 
 
@@ -357,6 +383,34 @@ def per_hundred():
     write('tabB8_per_hundred', 'Per Hundred Businesses on File Before the Opening', 'l' + PAIR * 2,
           [line('', r'\multicolumn{2}{c}{Station within 1 km}', r'\multicolumn{2}{c}{Station within 1.5 km}'), r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}', line('', 'Effect', '(s.e.)', 'Effect', '(s.e.)')], body,
           'The dependent variable is the number of businesses of each kind per hundred businesses on file in the cell in the year before the opening, average of years 0 to 5. The third row is the sum of the first two. Estimator of Table~\\ref{tab:tab2_main}. ' + STARS)
+
+
+def rings():
+    t = read('rings')
+    body = [line(f'{q.inner / 1000:g} to {q.outer / 1000:g} km', est(q.estimate, q.se), err(q.se), pval(q.pre_p), num(q.treated, 0)) for q in t.itertuples()]
+    write('tabB11_rings', 'The Effect by Distance to the Station', 'l' + PAIR + 'cc', [line('Nearest station', 'Effect', '(s.e.)', 'Before, $p$', 'Served')], body,
+          'Each row takes the cells whose nearest station lies at the stated distance and opened between 2015 and 2024, and compares them with cells of the same district that have no station within 2 km. Cells near a station opened before 2015 are left out. '
+          'Specification of Table~\\ref{tab:tab2_main}, column (1). ' + STARS)
+
+
+def checks():
+    t = read('further_checks')
+    names = {'Line 7 dated by its first opening': 'Six stations of Line 7 dated 2017', 'Without the places near these stations': 'Without the places near these six',
+             'Clustered by municipal district': 'Baseline, errors by district'}
+    for k, word in ((3, 'three'), (5, 'five')):
+        names[f'Yearly difference, last {k} years'] = f'Mean yearly difference, last {word} years'
+        names[f'Effect if it runs on, last {k} years'] = 'Effect if it runs on after the opening'
+    body = []
+    for block, title in (('years and dates', 'Years and dates'), ('errors', 'Standard errors'), ('before', 'Differences before the opening')):
+        body.append(rf'\multicolumn{{9}}{{l}}{{\textit{{{title}}}}} \\')
+        for v in t[(t.block == block) & (t.radius == 1000)].version:
+            q = [one(t, radius=r, block=block, version=v) for r in (1000, 1500)]
+            body.append(line(rf'\quad {names.get(v, v)}', *[x for p in q for x in (est(p.estimate, p.se), err(p.se), pval(p.pre_p), num(p.treated, 0))]))
+    write('tabB12_checks', 'Further Checks', 'l' + (PAIR + 'cc') * 2,
+          [line('', r'\multicolumn{4}{c}{Station within 1 km}', r'\multicolumn{4}{c}{Station within 1.5 km}'), r'\cmidrule(lr){2-5}\cmidrule(lr){6-9}',
+           line('', *['Effect', '(s.e.)', 'Before, $p$', 'Served'] * 2)], body,
+          'Specification of Table~\\ref{tab:tab2_main}, column (1), changing one thing at a time. Returns up to 1399 end before the registration campaign, and returns up to 1398 come from one system. Six stations of Line 7 first opened in 2017, before the line closed for some months. '
+          'The rows on differences before the opening give the mean of the last three or five yearly coefficients before the opening, and the effect that is left when this yearly difference is assumed to go on through years 0 to 5. Served gives the number of served cells. ' + STARS, size='footnotesize', gap='3.0pt')
 
 
 def light_versions():
@@ -375,7 +429,8 @@ def light_versions():
           'Panel B of Table~\\ref{tab:tab6_night_lights} for other distances and parts of the city. Each series is matched on its own brightness, so that the number of served cells in the rows for equally bright places, given here for NOAA, differs by a few cells for NASA. ' + STARS, size='footnotesize')
 
 
-ALL = (balance, main, instrument, who, firms, lights, stations, yearly, versions, early, instrument_versions, company_versions, others, per_hundred, light_versions, groups)
+ALL = (balance, main, instrument, who, firms, lights, stations, straight_lines, yearly, versions, early, instrument_versions, company_versions, others, per_hundred, light_versions,
+       groups, rings, checks)
 
 if __name__ == '__main__':
     for table in ALL:

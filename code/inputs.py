@@ -25,13 +25,17 @@ class City:
         self.catchment = self.to_station.argmin(1)                   # nearest station
         self.to_old = self.to_station[:, self.old].min(1)
         self.to_any = self.to_station.min(1)
-        lines = pd.read_csv(s.DATA / 'straight_lines.csv')
+        self.draw(pd.read_csv(s.DATA / 'straight_lines.csv'))
+
+    def draw(self, lines):
+        """Takes a list of straight segments; columns line, year and the end points x0, y0, x1, y1."""
         self.lines = lines
-        self.segments = lines[['x0', 'y0', 'x1', 'y1']].values
+        self.segments = lines[['x0', 'y0', 'x1', 'y1']].values.astype(float)
         self.line_year = lines.year.values.astype(float)
         self.line_of_segment = lines.line.values.astype(int)
         anchors = np.unique(np.r_[self.segments[:, :2], self.segments[:, 2:]], axis=0)
         self.to_anchor = np.sqrt(((self.xy[:, None, :] - anchors[None]) ** 2).sum(2)).min(1)
+        return self
 
     def position(self, grid_id):
         """Row numbers of the cells with these identifiers."""

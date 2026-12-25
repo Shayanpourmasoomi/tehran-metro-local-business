@@ -36,12 +36,20 @@ for r in NEW:
             paths += path_rows(o, f'{product} {name} {r}')
         rows.append(doubly_robust(y, g, city, EVERY, YEARS, controls).row(
             radius=r, cells_used='all', series=product, version='Same district, starting conditions as controls'))
+        on = np.where((REAL[r] != LEFT_OUT) & (city.to_anchor > 1000), LINE[r], LEFT_OUT)
         rows.append(straight_line_iv(y, REAL[r], LINE[r], city, EVERY, YEARS).row(
-            radius=r, cells_used='all', series=product, version='Straight line instrument'))
+            radius=r, cells_used='all', series=product, version='Straight line instrument',
+            pre_p=event_study(y, on, city, EVERY, YEARS).info['pre_p']))
         for name, part in (('Centre (within 11 km)', city.km <= 11), ('Periphery', city.km > 11)):
             for label, group in (('Same district', None), ('Same district, equally bright', fifths)):
                 rows.append(event_study(y, g, city, part, YEARS, group=group).row(
                     radius=r, cells_used=name, series=product, version=label))
+    # never served cells as in the tax results, without a station within 1.5 km
+    g = served(city, r)
+    for product in ('noaa', 'nasa'):
+        for name, group in (('Same district', None), ('Same district, equally bright', equally_bright(START[product], EVERY, g))):
+            rows.append(event_study(LOG[product], g, city, EVERY, YEARS, group=group).row(
+                radius=r, cells_used='all, no station within 1.5 km', series=product, version=name))
     # businesses and light on the same cells with the same comparison
     g = NEW[r]
     for name, group in (('Same district', None), ('Same district, equally bright', equally_bright(START['noaa'], IN_SAMPLE, g))):
