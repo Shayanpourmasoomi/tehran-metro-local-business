@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+polars
+pyarrow
+geopandas
+matplotlib

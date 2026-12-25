@@ -1,0 +1,7 @@
+series,version,percent_light_per_10_percent_businesses,se,cells
+noaa,Between places,0.172788,0.105897,1554
+noaa,Over time in one place,-0.027839,0.11306,1554
+noaa,Change over three years,0.00953297,0.0848434,1554
+nasa,Between places,0.194217,0.108021,1554
+nasa,Over time in one place,-0.0492626,0.125909,1554
+nasa,Change over three years,-0.0516755,0.0943606,1554

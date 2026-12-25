@@ -1,5 +1,8 @@
-# confidential tax panels (not public)
+# confidential tax records and the counts by cell built from them (not public)
+private/
 panel/
+*.npz
+*.parquet
 # LaTeX build files
 *.aux
 *.log

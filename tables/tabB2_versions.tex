@@ -1,0 +1,30 @@
+\begin{table}[tbp]\centering
+\caption{Other Comparison Cells, Windows and Controls}\label{tab:tabB2_versions}
+\footnotesize\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lr@{\hspace{1.5em}}rccr@{\hspace{1.5em}}rcc}
+\toprule
+ & \multicolumn{4}{c}{Station within 1 km} & \multicolumn{4}{c}{Station within 1.5 km} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & Effect & (s.e.) & Before, $p$ & Served & Effect & (s.e.) & Before, $p$ & Served \\
+\midrule
+\multicolumn{9}{l}{\textit{Baseline}} \\
+\quad Same district and year & 3.89\sym{***} & (1.16) & 0.582 & 228 & 4.07\sym{***} & (1.05) & 0.190 & 307 \\
+\multicolumn{9}{l}{\textit{Other windows}} \\
+\quad Average of years 0 to 3 & 2.72\sym{***} & (0.95) & 0.582 & 228 & 2.81\sym{***} & (0.79) & 0.190 & 307 \\
+\quad Average of years 0 to 8 & 4.68\sym{**} & (1.98) & 0.582 & 228 & 5.31\sym{***} & (1.83) & 0.190 & 307 \\
+\multicolumn{9}{l}{\textit{Other comparison cells}} \\
+\quad Same district and size class & 4.20\sym{***} & (1.28) & 0.537 & 188 & 4.40\sym{***} & (1.27) & 0.288 & 248 \\
+\quad Same district, equally bright before & 4.53\sym{***} & (1.31) & 0.988 & 176 & 4.43\sym{***} & (1.28) & 0.590 & 246 \\
+\quad Same tax office & 5.97\sym{***} & (1.21) & 0.572 & 321 & 5.96\sym{***} & (1.16) & 0.339 & 393 \\
+\quad Same distance to the center & 7.05\sym{***} & (1.35) & 0.029 & 258 & 7.27\sym{***} & (1.28) & 0.033 & 346 \\
+\quad 10 nearest never served cells & 3.49\sym{***} & (1.14) &  & 335 & 3.35\sym{***} & (1.11) &  & 395 \\
+\quad 20 nearest never served cells & 3.58\sym{***} & (1.06) &  & 335 & 3.39\sym{***} & (1.03) &  & 395 \\
+\quad 40 nearest never served cells & 4.08\sym{***} & (0.98) &  & 335 & 3.86\sym{***} & (0.97) &  & 395 \\
+\quad More than 2 km from any station & 3.71\sym{***} & (1.40) & 0.522 & 220 & 4.02\sym{***} & (1.26) & 0.410 & 298 \\
+\multicolumn{9}{l}{\textit{Controls}} \\
+\quad Starting conditions as controls & 4.09\sym{***} & (1.24) & 0.742 & 228 & 4.08\sym{***} & (1.16) & 0.684 & 307 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: Each row changes one part of the specification of Table~\ref{tab:tab2_main}, column (1). Equally bright refers to fifths of night light in 2013 and 2014, and the distance to the center to ten bands. The tax office is the one that handles most of the individual taxpayers of the cell. With the nearest cells, each served cell is compared with the mean of its 10, 20 or 40 nearest never served cells and no test before opening is computed. Served gives the number of served cells. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.\end{minipage}
+\end{table}

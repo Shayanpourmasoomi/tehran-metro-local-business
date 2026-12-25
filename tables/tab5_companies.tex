@@ -1,0 +1,24 @@
+\begin{table}[tbp]\centering
+\caption{Individual Businesses and Companies, Openings From 2018}\label{tab:tab5_companies}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & \multicolumn{3}{c}{Station within 1 km} & \multicolumn{3}{c}{Station within 1.5 km} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Individuals & Companies & Together & Individuals & Companies & Together \\
+\midrule
+Comparison & 2.73\sym{**} & 4.67\sym{**} & 2.48\sym{**} & 2.49\sym{**} & 4.12\sym{*} & 2.21\sym{**} \\
+ & (1.22) & (2.14) & (1.20) & (1.08) & (2.16) & (1.05) \\[2pt]
+Instrument & 1.65 & 1.63 & 0.42 & 0.56 & 2.12 & 0.71 \\
+ & (1.44) & (2.08) & (1.45) & (1.15) & (2.15) & (1.38) \\
+\midrule
+Test before opening, $p$ & 0.385 & 0.408 & 0.198 & 0.771 & 0.066 & 0.574 \\
+First stage $F$ & 129 & 173 & 137 & 341 & 270 & 330 \\
+Served cells & 158 & 123 & 162 & 209 & 157 & 212 \\
+Cells on a straight line & 125 & 99 & 128 & 146 & 112 & 150 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: The dependent variable is $100\times\log(1+N)$, where $N$ is the number of businesses in the cell that had filed a return by the tax year before the opening and still file, for businesses run by individuals, for registered companies and for the two together. Company returns are complete from 1396, so all columns use the stations opened from 2018 on and the years 1396 to 1403. Cells have at least ten filers of the kind in the column (individuals in 1392, the others in 1396). The first row is the estimator of Table~\ref{tab:tab2_main}, column (1), and the second that of Table~\ref{tab:tab3_instrument}, column (4). Standard errors in parentheses come from a cluster bootstrap with 4,999 draws and are the larger of those clustered by station catchment and by cell. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.\end{minipage}
+\end{table}

@@ -1,0 +1,241 @@
+series,year,cells,estimate,se
+Not registered for VAT 1000,-5,149,-0.0776033,0.843466
+Not registered for VAT 1000,-4,158,0.506626,0.809772
+Not registered for VAT 1000,-3,166,-0.20355,0.558713
+Not registered for VAT 1000,-2,185,0.719515,1.01868
+Not registered for VAT 1000,-1,228,-0.0569329,1.12702
+Not registered for VAT 1000,0,228,1.15986,0.691084
+Not registered for VAT 1000,1,223,2.31049,0.922127
+Not registered for VAT 1000,2,175,3.5253,1.41644
+Not registered for VAT 1000,3,174,4.21903,1.47606
+Not registered for VAT 1000,4,119,5.65524,2.08141
+Not registered for VAT 1000,5,107,6.23898,2.35745
+Not registered for VAT 1000,6,79,7.28231,4.20787
+Not registered for VAT 1000,7,70,6.52156,4.4476
+Not registered for VAT 1000,8,62,5.68591,5.32392
+Not registered for VAT 1000,9,43,0.907803,7.08576
+Registered for VAT 1000,-5,22,3.87945,2.49849
+Registered for VAT 1000,-4,26,-1.18517,2.41813
+Registered for VAT 1000,-3,27,4.567,3.81774
+Registered for VAT 1000,-2,30,3.69737,2.48338
+Registered for VAT 1000,-1,34,-0.263276,1.94214
+Registered for VAT 1000,0,34,-0.948061,1.47352
+Registered for VAT 1000,1,32,-0.449225,2.77661
+Registered for VAT 1000,2,23,-1.43933,3.45145
+Registered for VAT 1000,3,23,2.79544,4.50942
+Registered for VAT 1000,4,16,4.54412,5.1656
+Registered for VAT 1000,5,13,4.37733,6.82647
+Registered for VAT 1000,6,12,4.85426,8.22014
+Registered for VAT 1000,7,8,-3.20732,11.0651
+Registered for VAT 1000,8,7,3.55536,10.9592
+Registered for VAT 1000,9,4,-17.7344,12.9703
+Centre (within 11 km) 1000,-5,84,1.5368,1.21488
+Centre (within 11 km) 1000,-4,93,1.05409,1.15883
+Centre (within 11 km) 1000,-3,97,1.41711,0.826929
+Centre (within 11 km) 1000,-2,112,1.52556,1.06095
+Centre (within 11 km) 1000,-1,148,-0.00223663,0.993465
+Centre (within 11 km) 1000,0,148,1.61986,1.04337
+Centre (within 11 km) 1000,1,148,3.60917,1.31363
+Centre (within 11 km) 1000,2,139,3.68589,2.03589
+Centre (within 11 km) 1000,3,138,4.76079,1.90754
+Centre (within 11 km) 1000,4,104,5.52979,2.1863
+Centre (within 11 km) 1000,5,92,5.0538,2.5238
+Centre (within 11 km) 1000,6,64,6.34721,4.33972
+Centre (within 11 km) 1000,7,55,6.37733,4.80366
+Centre (within 11 km) 1000,8,51,6.62565,5.73937
+Centre (within 11 km) 1000,9,36,1.87335,7.83934
+Periphery 1000,-5,53,0.42874,1.25558
+Periphery 1000,-4,53,-0.763409,1.3689
+Periphery 1000,-3,57,-0.796253,1.21106
+Periphery 1000,-2,61,1.41997,2.26373
+Periphery 1000,-1,68,2.35165,3.10556
+Periphery 1000,0,68,0.727248,1.1485
+Periphery 1000,1,63,0.374458,1.80809
+Periphery 1000,2,26,2.05809,2.28777
+Periphery 1000,3,26,2.86527,2.72302
+Periphery 1000,4,15,7.04963,4.08576
+Periphery 1000,5,15,10.3371,3.92048
+Periphery 1000,6,15,13.3913,5.21656
+Periphery 1000,7,15,11.3856,5.71457
+Periphery 1000,8,11,8.51704,8.49364
+Periphery 1000,9,7,3.9497,13.9465
+1 to 2.5 km from the earlier network 1000,-5,1,-0.35544,1.61108
+1 to 2.5 km from the earlier network 1000,-4,10,-0.139573,3.19383
+1 to 2.5 km from the earlier network 1000,-3,11,4.45758,3.23777
+1 to 2.5 km from the earlier network 1000,-2,20,1.23628,2.04119
+1 to 2.5 km from the earlier network 1000,-1,46,-1.47348,2.70463
+1 to 2.5 km from the earlier network 1000,0,46,1.61471,1.19411
+1 to 2.5 km from the earlier network 1000,1,46,5.0076,1.95544
+1 to 2.5 km from the earlier network 1000,2,46,6.47272,2.96122
+1 to 2.5 km from the earlier network 1000,3,46,8.4319,3.36792
+1 to 2.5 km from the earlier network 1000,4,46,11.1892,3.76063
+1 to 2.5 km from the earlier network 1000,5,46,10.8896,4.10989
+1 to 2.5 km from the earlier network 1000,6,45,10.5939,5.47962
+1 to 2.5 km from the earlier network 1000,7,36,9.78195,6.28502
+1 to 2.5 km from the earlier network 1000,8,35,8.91734,7.09151
+1 to 2.5 km from the earlier network 1000,9,26,8.21024,9.59307
+More than 2.5 km 1000,-5,104,0.264201,1.03755
+More than 2.5 km 1000,-4,104,0.883192,1.08243
+More than 2.5 km 1000,-3,111,0.714706,0.9416
+More than 2.5 km 1000,-2,117,1.67907,1.34055
+More than 2.5 km 1000,-1,127,1.70308,1.60659
+More than 2.5 km 1000,0,127,0.805266,1.02307
+More than 2.5 km 1000,1,123,1.49581,1.23677
+More than 2.5 km 1000,2,83,2.15587,1.95486
+More than 2.5 km 1000,3,82,3.10547,1.68762
+More than 2.5 km 1000,4,54,3.54642,2.36482
+More than 2.5 km 1000,5,44,4.11266,2.73338
+More than 2.5 km 1000,6,23,7.50972,4.26706
+More than 2.5 km 1000,7,23,5.71411,4.70887
+More than 2.5 km 1000,8,16,5.03757,7.3323
+More than 2.5 km 1000,9,10,-3.65379,10.6423
+Fewer businesses than the median cell 1000,-5,81,1.77719,1.25139
+Fewer businesses than the median cell 1000,-4,81,0.867459,1.44225
+Fewer businesses than the median cell 1000,-3,87,0.60185,1.12656
+Fewer businesses than the median cell 1000,-2,98,1.27421,1.81299
+Fewer businesses than the median cell 1000,-1,116,1.85906,2.36547
+Fewer businesses than the median cell 1000,0,116,0.733588,1.15752
+Fewer businesses than the median cell 1000,1,113,3.08703,1.30796
+Fewer businesses than the median cell 1000,2,85,4.03874,1.99333
+Fewer businesses than the median cell 1000,3,85,5.8444,1.80133
+Fewer businesses than the median cell 1000,4,53,7.7801,2.71776
+Fewer businesses than the median cell 1000,5,47,9.50626,3.08402
+Fewer businesses than the median cell 1000,6,35,12.3301,4.3912
+Fewer businesses than the median cell 1000,7,35,11.7049,4.3257
+Fewer businesses than the median cell 1000,8,29,8.86036,5.70298
+Fewer businesses than the median cell 1000,9,18,9.31427,7.75447
+More businesses 1000,-5,68,-0.758165,0.871708
+More businesses 1000,-4,77,1.05236,0.666887
+More businesses 1000,-3,79,0.514002,0.555084
+More businesses 1000,-2,87,1.47115,0.877397
+More businesses 1000,-1,111,-0.641591,0.72169
+More businesses 1000,0,111,1.30629,0.491191
+More businesses 1000,1,109,1.34332,0.961299
+More businesses 1000,2,89,2.48167,1.4476
+More businesses 1000,3,88,2.58393,1.73893
+More businesses 1000,4,65,5.40684,2.25636
+More businesses 1000,5,59,4.03643,2.48575
+More businesses 1000,6,43,4.52301,3.43524
+More businesses 1000,7,34,3.10107,4.11298
+More businesses 1000,8,32,2.99424,5.08355
+More businesses 1000,9,24,-2.80256,7.73022
+Not registered for VAT 1500,-5,199,-1.10907,0.685773
+Not registered for VAT 1500,-4,208,0.101261,0.878871
+Not registered for VAT 1500,-3,216,0.155362,0.604277
+Not registered for VAT 1500,-2,238,0.43044,0.810012
+Not registered for VAT 1500,-1,306,-0.265657,0.843206
+Not registered for VAT 1500,0,306,0.979075,0.613889
+Not registered for VAT 1500,1,304,2.49108,0.820276
+Not registered for VAT 1500,2,238,3.9213,1.22923
+Not registered for VAT 1500,3,238,4.81828,1.42771
+Not registered for VAT 1500,4,184,6.69862,1.7759
+Not registered for VAT 1500,5,173,6.51565,2.22124
+Not registered for VAT 1500,6,107,9.22064,3.84185
+Not registered for VAT 1500,7,98,8.15475,4.26364
+Not registered for VAT 1500,8,90,7.81879,4.78757
+Not registered for VAT 1500,9,68,5.8723,5.8558
+Registered for VAT 1500,-5,28,2.65462,2.4757
+Registered for VAT 1500,-4,30,-0.743131,1.80452
+Registered for VAT 1500,-3,31,-0.250972,2.28408
+Registered for VAT 1500,-2,37,3.6415,2.64711
+Registered for VAT 1500,-1,50,0.704878,1.50647
+Registered for VAT 1500,0,50,-0.364087,1.32016
+Registered for VAT 1500,1,49,-0.648141,2.12402
+Registered for VAT 1500,2,41,0.00325158,2.76657
+Registered for VAT 1500,3,41,4.74298,3.86499
+Registered for VAT 1500,4,33,8.30961,4.00964
+Registered for VAT 1500,5,30,6.84083,4.81681
+Registered for VAT 1500,6,22,3.01576,5.65295
+Registered for VAT 1500,7,20,-2.05793,7.02023
+Registered for VAT 1500,8,19,0.431444,7.4858
+Registered for VAT 1500,9,13,-3.04832,9.07478
+Centre (within 11 km) 1500,-5,113,-1.28053,1.36171
+Centre (within 11 km) 1500,-4,122,-0.340607,0.948077
+Centre (within 11 km) 1500,-3,124,1.73218,0.953318
+Centre (within 11 km) 1500,-2,140,1.18489,0.875768
+Centre (within 11 km) 1500,-1,187,0.610392,0.932939
+Centre (within 11 km) 1500,0,187,0.902533,0.74868
+Centre (within 11 km) 1500,1,187,2.72005,1.10425
+Centre (within 11 km) 1500,2,178,3.92724,1.82164
+Centre (within 11 km) 1500,3,178,4.92895,1.92825
+Centre (within 11 km) 1500,4,151,6.14771,1.98703
+Centre (within 11 km) 1500,5,140,5.53295,2.39314
+Centre (within 11 km) 1500,6,74,9.01014,4.85113
+Centre (within 11 km) 1500,7,65,9.10201,5.52171
+Centre (within 11 km) 1500,8,63,9.42027,5.9545
+Centre (within 11 km) 1500,9,47,7.21048,7.83188
+Periphery 1500,-5,75,-0.739178,1.24932
+Periphery 1500,-4,75,0.42127,2.14871
+Periphery 1500,-3,81,-0.256217,1.16442
+Periphery 1500,-2,87,0.767809,1.9067
+Periphery 1500,-1,108,1.67509,2.07961
+Periphery 1500,0,108,0.978532,0.945696
+Periphery 1500,1,106,1.58473,1.26414
+Periphery 1500,2,48,2.56256,1.69322
+Periphery 1500,3,48,4.4331,1.88921
+Periphery 1500,4,33,5.90002,3.02609
+Periphery 1500,5,33,7.9173,3.27006
+Periphery 1500,6,33,9.35886,3.69287
+Periphery 1500,7,33,7.10626,3.96633
+Periphery 1500,8,27,6.74964,4.57398
+Periphery 1500,9,21,5.94542,6.61571
+1 to 2.5 km from the earlier network 1500,-5,1,-3.07177,1.61064
+1 to 2.5 km from the earlier network 1500,-4,10,1.49976,3.24698
+1 to 2.5 km from the earlier network 1500,-3,12,1.88952,1.38594
+1 to 2.5 km from the earlier network 1500,-2,21,-0.224088,1.58204
+1 to 2.5 km from the earlier network 1500,-1,51,-0.0767669,2.54314
+1 to 2.5 km from the earlier network 1500,0,51,1.97218,1.12201
+1 to 2.5 km from the earlier network 1500,1,51,5.42363,1.63307
+1 to 2.5 km from the earlier network 1500,2,51,7.26994,2.55133
+1 to 2.5 km from the earlier network 1500,3,51,9.72864,2.70305
+1 to 2.5 km from the earlier network 1500,4,51,12.1941,3.05527
+1 to 2.5 km from the earlier network 1500,5,50,12.5779,3.70268
+1 to 2.5 km from the earlier network 1500,6,50,12.1975,4.76812
+1 to 2.5 km from the earlier network 1500,7,41,13.2156,5.49648
+1 to 2.5 km from the earlier network 1500,8,39,12.4269,6.3266
+1 to 2.5 km from the earlier network 1500,9,30,11.679,7.57509
+More than 2.5 km 1500,-5,155,-1.52205,0.926903
+More than 2.5 km 1500,-4,155,0.283604,1.01878
+More than 2.5 km 1500,-3,161,0.992013,0.882269
+More than 2.5 km 1500,-2,173,2.01261,1.09063
+More than 2.5 km 1500,-1,203,2.20308,1.10974
+More than 2.5 km 1500,0,203,0.333348,0.672965
+More than 2.5 km 1500,1,201,1.47811,0.813043
+More than 2.5 km 1500,2,140,2.45234,1.27161
+More than 2.5 km 1500,3,140,2.99974,1.58461
+More than 2.5 km 1500,4,110,4.96008,1.78799
+More than 2.5 km 1500,5,100,3.70612,2.44131
+More than 2.5 km 1500,6,48,6.87557,3.41612
+More than 2.5 km 1500,7,48,4.30844,4.10358
+More than 2.5 km 1500,8,42,2.17487,4.11446
+More than 2.5 km 1500,9,30,2.79621,5.60113
+Fewer businesses than the median cell 1500,-5,114,-0.764941,1.17615
+Fewer businesses than the median cell 1500,-4,114,0.629131,1.44687
+Fewer businesses than the median cell 1500,-3,121,0.848332,1.07341
+Fewer businesses than the median cell 1500,-2,129,2.0156,1.57939
+Fewer businesses than the median cell 1500,-1,159,1.41045,1.70642
+Fewer businesses than the median cell 1500,0,159,0.50048,0.892233
+Fewer businesses than the median cell 1500,1,158,2.52155,1.01064
+Fewer businesses than the median cell 1500,2,113,3.71383,1.57759
+Fewer businesses than the median cell 1500,3,113,5.25103,1.75888
+Fewer businesses than the median cell 1500,4,83,7.81932,2.13329
+Fewer businesses than the median cell 1500,5,75,8.33222,2.42265
+Fewer businesses than the median cell 1500,6,45,12.7264,3.68441
+Fewer businesses than the median cell 1500,7,45,10.7703,4.00242
+Fewer businesses than the median cell 1500,8,38,8.71923,4.46539
+Fewer businesses than the median cell 1500,9,30,11.0156,5.57431
+More businesses 1500,-5,86,-2.18283,1.06769
+More businesses 1500,-4,94,0.545487,0.545346
+More businesses 1500,-3,95,0.232364,0.569738
+More businesses 1500,-2,109,0.595447,0.65925
+More businesses 1500,-1,146,0.872883,0.5811
+More businesses 1500,0,146,1.2163,0.599358
+More businesses 1500,1,145,2.27804,1.13809
+More businesses 1500,2,123,3.84025,1.50699
+More businesses 1500,3,123,4.38099,1.83231
+More businesses 1500,4,99,6.59458,2.3068
+More businesses 1500,5,96,5.72307,2.62448
+More businesses 1500,6,60,7.73026,3.7015
+More businesses 1500,7,52,7.20732,4.22339
+More businesses 1500,8,51,6.71919,4.78334
+More businesses 1500,9,37,3.16112,6.84731

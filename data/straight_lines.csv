@@ -1,0 +1,20 @@
+line,start,end,year,x0,y0,x1,y1
+3,Teatr-e Shahr,Shahid Beheshti,2015,536669.93,3950878.83,538621.47,3954193.43
+3,Shahid Beheshti,Qa'em,2015,538621.47,3954193.43,547074.61,3961754.51
+3,Rahahan,Azadegan,2015,536055.94,3946162.97,530378.64,3942666.66
+6,Be'sat,Shohada-ye Hefdah-e Shahrivar,2019,540219.62,3944635.45,540311.9,3947259.62
+6,Shohada-ye Hefdah-e Shahrivar,Meydan-e Shohada,2019,540311.9,3947259.62,540495.96,3949710.02
+6,Meydan-e Shohada,Imam Hossein,2019,540495.96,3949710.02,540322.36,3951012.19
+6,Imam Hossein,Shohada-ye Haftom-e Tir,2023,540322.36,3951012.19,538556.64,3952458.21
+6,Shohada-ye Haftom-e Tir,Meydan-e Hazrat Vali Asr,2023,538556.64,3952458.21,536893.53,3952085.38
+6,Meydan-e Hazrat Vali Asr,Daneshgah-e Tarbiat Modarres,2023,536893.53,3952085.38,534485.23,3953418.87
+6,Daneshgah-e Tarbiat Modarres,Ayatollah Kashani,2021,534485.23,3953418.87,527361.35,3955265.47
+6,Ayatollah Kashani,Kouhsar,2023,527361.35,3955265.47,525231.56,3958564.43
+7,Meydan-e San'at,Daneshgah-e Tarbiat Modarres,2019,533214.93,3956778.45,534485.23,3953418.87
+7,Daneshgah-e Tarbiat Modarres,Towhid,2019,534485.23,3953418.87,534247.56,3950835.48
+7,Towhid,Shahid Navab-e Safavi,2019,534247.56,3950835.48,534310.83,3950126.96
+7,Shahid Navab-e Safavi,Mahdiyeh,2018,534310.83,3950126.96,536137.81,3947095.67
+7,Mahdiyeh,Meydan-e Mohammadiyeh,2019,536137.81,3947095.67,537650.16,3947231.37
+7,Meydan-e Mohammadiyeh,Shohada-ye Hefdah-e Shahrivar,2019,537650.16,3947231.37,540311.9,3947259.62
+7,Shohada-ye Hefdah-e Shahrivar,Basij,2019,540311.9,3947259.62,544425.48,3947097.95
+7,Meydan-e San'at,Meydan-e Ketab,2023,533214.93,3956778.45,532129.15,3959307.25

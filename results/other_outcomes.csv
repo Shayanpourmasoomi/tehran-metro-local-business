@@ -1,0 +1,25 @@
+radius,outcome,unit,data,estimate,se,p,pre_p,p_holm,smallest_detectable
+1000,Number of individual businesses,percent,"Tax returns, 1392 to 1403",0.123382,1.77009,0.944429,0.581979,1,4.95625
+1000,Number of companies,percent,"Company returns, 1396 to 1403",1.15247,2.78454,0.67896,0.407618,1,7.79671
+1000,Total declared sales of the cell,percent,"Tax returns, 1392 to 1398",9.13012,4.10702,0.0262124,0.804639,0.314549,11.4997
+1000,"Declared sales, same business",percent,"Tax returns, 1392 to 1398",6.5316,3.47935,0.0604844,0.652933,0.665328,9.74218
+1000,"Sales under VAT, same business",percent,"Quarterly VAT returns, 1388 to 1403",0.493951,2.6261,0.850804,0.321195,1,7.35309
+1000,"Rent paid, same business",percent,"Tax returns, 1392 to 1398",11.5039,8.81507,0.191884,0.0685086,1,24.6822
+1000,"Employees, same employer",percent,"Payroll lists, 1400 to 1403",-1.0599,2.32608,0.648634,0.15604,1,6.51302
+1000,"Wage bill, same employer",percent,"Payroll lists, 1400 to 1403",-1.17995,4.28589,0.783077,1.22446e-09,1,12.0005
+1000,"Median pay, same employer",percent,"Payroll lists, 1400 to 1403",-0.682383,2.32332,0.768979,2.16914e-113,1,6.5053
+1000,Businesses that stop filing in a year,points a year,"Tax returns, openings from 2018",0.34981,0.424628,0.410051,0.452766,1,1.18896
+1000,New filers in a year,points a year,"Tax returns, openings from 2018",-1.05706,0.700677,0.131393,0.114188,1,1.9619
+1000,VAT payers that stop selling within a year,points a year,"Quarterly VAT returns, 1388 to 1403",-0.54688,0.384504,0.154939,0.384106,1,1.07661
+1500,Number of individual businesses,percent,"Tax returns, 1392 to 1403",-0.375425,1.55417,0.809121,0.190409,1,4.35167
+1500,Number of companies,percent,"Company returns, 1396 to 1403",0.393087,2.59804,0.879738,0.066108,1,7.27452
+1500,Total declared sales of the cell,percent,"Tax returns, 1392 to 1398",7.2267,3.98568,0.0698063,0.483499,0.698063,11.1599
+1500,"Declared sales, same business",percent,"Tax returns, 1392 to 1398",5.18413,2.36561,0.0284189,0.16573,0.341026,6.62371
+1500,"Sales under VAT, same business",percent,"Quarterly VAT returns, 1388 to 1403",1.69104,1.91109,0.376234,0.851972,1,5.35104
+1500,"Rent paid, same business",percent,"Tax returns, 1392 to 1398",4.49839,7.29505,0.537475,0.0482402,1,20.4261
+1500,"Employees, same employer",percent,"Payroll lists, 1400 to 1403",1.64028,2.04714,0.422984,0.785389,1,5.73198
+1500,"Wage bill, same employer",percent,"Payroll lists, 1400 to 1403",1.06932,3.80658,0.778777,0.812725,1,10.6584
+1500,"Median pay, same employer",percent,"Payroll lists, 1400 to 1403",-1.04763,2.5215,0.67779,0.683755,1,7.06019
+1500,Businesses that stop filing in a year,points a year,"Tax returns, openings from 2018",0.537663,0.36413,0.139791,0.797086,1,1.01956
+1500,New filers in a year,points a year,"Tax returns, openings from 2018",-1.2779,0.621972,0.0399178,0.479106,0.439096,1.74152
+1500,VAT payers that stop selling within a year,points a year,"Quarterly VAT returns, 1388 to 1403",-0.439799,0.403788,0.276073,0.618668,1,1.13061
