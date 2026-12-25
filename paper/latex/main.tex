@@ -1,61 +1,342 @@
 \documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
 \usepackage[margin=1in]{geometry}
 \usepackage{setspace}
-\usepackage{booktabs,graphicx,amsmath,amssymb,float,array,threeparttable,xcolor,multirow}
-\usepackage[authoryear,round]{natbib}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\usepackage[bottom]{footmisc}
-\usepackage{titlesec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,graphicx,xcolor}
 \usepackage{caption}
+\usepackage{titlesec}
 \usepackage{etoolbox}
-\usepackage[section]{placeins}
-\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
-\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
-% ---- journal-style headings: I. INTRODUCTION, I.A. Subsection
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\hypersetup{pdftitle={Do Metro Expansions Change Local Economic Activity? Satellite and Tax Evidence from Tehran},pdfauthor={Shayan Pourmasoomi and Saeed Tajrishy}}
+
+% headings and captions
 \renewcommand{\thesection}{\Roman{section}}
 \renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
 \titleformat{\section}{\normalfont\centering\scshape}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{0.5em}{}
-\titlespacing*{\section}{0pt}{14pt}{6pt}
-\titlespacing*{\subsection}{0pt}{8pt}{3pt}
-% ---- journal-style floats: TABLE I / FIGURE I
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
 \renewcommand{\thetable}{\Roman{table}}
 \renewcommand{\thefigure}{\Roman{figure}}
-\captionsetup[table]{labelsep=newline,justification=centering,font={normalsize,sc},labelfont={normalfont,sc},skip=4pt}
-\captionsetup[figure]{labelsep=newline,justification=centering,font={normalsize,sc},labelfont={normalfont,sc},skip=4pt}
-\AtBeginEnvironment{threeparttable}{\small}
+\captionsetup[table]{labelsep=newline,justification=centering,font={normalsize,sc},labelfont={normalfont,sc},skip=5pt}
+\captionsetup[figure]{labelsep=newline,justification=centering,font={normalsize,sc},labelfont={normalfont,sc},skip=5pt}
 \setlength{\tabcolsep}{5pt}
-\newcommand{\se}[1]{(#1)}
+\setlength{\bibsep}{3pt plus 1pt}
 \newcommand{\sym}[1]{\rlap{$^{#1}$}}
-\newcommand{\notes}[1]{\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: #1\end{minipage}}
-\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
-\title{\textsc{Do Metro Expansions Change Local Economic Activity?\\ Satellite and Tax Evidence from Tehran}}
-\author{Shayan Pourmasoomi\thanks{Graduate School of Management and Economics. Email: shayan.masoomi77@sharif.edu.}\\[2pt]{\normalsize Sharif University of Technology}
-\and Saeed Tajrishy\thanks{Graduate School of Management and Economics. Email: s.tajrishy@sharif.edu.}\\[2pt]{\normalsize Sharif University of Technology}}
-\date{Draft, November 2026}
+\newcommand{\fignotes}[1]{\par\vspace{3pt}\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: #1\end{minipage}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\title{\Large\textsc{Do Metro Expansions Change\\ Local Economic Activity?\\ Satellite and Tax Evidence from Tehran}}
+\author{Shayan Pourmasoomi\thanks{Graduate School of Management and Economics, Sharif University of Technology, shayan.masoomi77@sharif.edu.}
+\and Saeed Tajrishy\thanks{Graduate School of Management and Economics, Sharif University of Technology, s.tajrishy@sharif.edu.}}
+\date{December 2026}
+
 \begin{document}
 \maketitle
-\vspace{-2em}
-\begin{abstract}\noindent\input{sec_abstract}\end{abstract}
-\noindent\textit{JEL Codes}: R41, R12, O18, H54.\\
-\noindent\textit{Keywords}: public transit, business survival, administrative tax data, night lights, staggered difference-in-differences.
+\vspace{-1em}
+\begin{abstract}
+\noindent This paper studies what happens to existing businesses when a metro station opens nearby. Between 2015 and 2024 Tehran added 61 stations to a network that already had 78. We use the tax returns of all individual business taxpayers in the city, most of them small, and follow those who had filed before a station opened. Over the opening year and the next five, the number of them still filing is on average 3.9 percent higher within one kilometer of a new station than in parts of the same district with no station nearby. The difference is about one percent in the opening year and six percent four years later. When we use straight lines between terminals and interchange stations as an instrument for the route, the estimates are 4.2 to 6.1 percent, depending on the distance considered. The effect is similar in the center and in the outer districts. We find no clear effect for registered companies and cannot detect a change in the total number of taxpayers. Night lights, which are often used where business records are missing, do not pick up the effect. An evaluation carried out in the first year or two, or one based on night lights alone, would miss much of it.
+\end{abstract}
+\noindent\textit{JEL Codes}: R41, R12, O18, H54, L26.\\
+\noindent\textit{Keywords}: public transit, small business survival, administrative tax data, night lights, Middle East and North Africa.
 \thispagestyle{empty}
 \newpage
-\doublespacing
-\section{Introduction}\label{sec:intro}\input{sec_intro}
-\section{Setting and Data}\label{sec:data}\input{sec_data}
-\section{Measuring Local Business Activity}\label{sec:outcome}\input{sec_outcome}
-\section{Empirical Strategy}\label{sec:strategy}\input{sec_strategy}
-\section{Results}\label{sec:results}\input{sec_results}
-\section{Robustness}\label{sec:robust}\input{sec_robust}
-\section{What Night Lights Show}\label{sec:ntl}\input{sec_ntl}
-\section{Discussion and Conclusion}\label{sec:conclusion}\input{sec_conclusion}
+\setcounter{page}{1}
+\onehalfspacing
+
+\section{Introduction}\label{sec:intro}
+
+A metro line is among the most expensive things a city ever buys. Line 6 of the Tehran metro cost about 186 million dollars per kilometer at purchasing power parity \citep{transitcosts}. Tehran, Cairo and Istanbul have been paying for such lines for decades, and what their governments argue about today is where the next stations should go. Tehran alone is preparing four more lines. Two arguments are usually offered for a new station. One is travel time, which engineers can measure. The other is that the station will bring life to the streets around it and customers to their shops. This second argument is made at almost every opening and is seldom checked afterwards.
+
+This paper checks it for Tehran. Between 2015 and 2024 the city opened 61 stations beside the 78 that were already running. We follow the tax returns of all individual business taxpayers in the city, some 350,000 in an ordinary year, from March 2013 to March 2025. Most of them are small concerns, the shops, workshops and offices that fill the ground floors of the city, and fewer than six in a hundred sell under the value added tax. We take the businesses that were on file in the year before a station opened and ask whether more of them are still filing in the years that follow than in similar places that got no station.
+
+There are two reasons for looking at businesses that were already there. They are the ones in whose name a station is usually promised, and the tax records leave little choice. The records do not say when a business was founded, and in 2021 a registration campaign raised the number of filers by 111,000 in a single year. A simple count of the filers near a station would measure the campaign as much as the metro. A group of businesses that is fixed before the opening avoids both problems.
+
+We find that more of these businesses stay. Within one kilometer of a new station, the number of established businesses still filing is 3.9 percent higher than in places of the same district without a station (standard error 1.2), on average over the opening year and the next five. The effect builds up slowly. It is one percent in the opening year, three percent two years later and six percent after four or five. For every hundred businesses that were on file before the opening, close to three more are still there. Business life in the region is short, which gives this number some weight. In Egypt more than half of the household enterprises seen in one survey round were gone by the next, six or eight years later \citep{krafft2016}, and across twelve developing countries half of all small firms die within about six years \citep{mckenzie2019}. Tehran is no exception. In the raw numbers, half of the businesses away from the new stations have stopped filing within seven years. Near them it takes eight.
+
+Stations are not scattered at random, and much of the paper is about this. We compare places within the same municipal district and year. Before the stations opened, the number of businesses had been moving in much the same way in the two groups of places, and when we pretend that the stations opened two or three years too early we find no effect within one kilometer. The estimate stays between 2.5 and 7.3 percent, and different from zero, when we change the comparison places, the controls or the radius, or leave out the stations of any one line or year. We also replace the real route by straight lines between the terminals and interchange stations of the new lines, in the way that \citet{banerjee2020} and \citet{faber2014} do for roads and railways in China. Neighborhoods that happen to lie on these lines tell the same story, with an effect of 6.1 percent (standard error 2.6) within one kilometer and 4.2 percent (2.1) within one and a half. When the lines are shifted a few kilometers to the side, the effect is gone.
+
+The gain shows up among the small businesses that do not sell under the value added tax, and it is about as large on the periphery of the city as in the center. For registered companies, which we add from a second set of tax records, a first comparison gives a similar number, 4.7 percent, but it survives neither the instrument nor most other comparison groups and we do not build on it. We see no change in the total number of businesses either. The gain is in how long the existing businesses last.
+
+We then look at the same places from above. Night light is the usual substitute for economic statistics where records are missing \citep{henderson2012,donaldson2016}, and a ministry without access to tax files would probably turn to it. We take two separate satellite series and find that light does not react to the new stations, neither in the cells where more businesses stay nor in the city as a whole. In a city that is lit all night, a neighborhood with ten percent more businesses is hardly brighter than its neighbors, and a change of three or four percent cannot be seen from space.
+
+Work on urban rail has mostly looked at cities that were building their first network, or at outcomes such as population, land values, commuting and total employment \citep{baumsnow2000,gibbons2005,gonzaleznavarro2018,heblich2020,severen2023,tsivanidis2026}. Studies of the businesses near stations are fewer, and they disagree. New stations raised employment around Paris \citep{mayer2017} and brought restaurants to neighborhoods in Beijing \citep{zheng2016a}, but they did little for retail jobs in most of California \citep{schuetz2015}, and in London they seem to have drawn activity from places slightly further away \citep{pogonyi2021}. Closest to us are two recent studies of survival. Service firms lasted longer near a metro extension in Montreal \citep{champagne2024}, while small firms near a new line in Seoul on average did not \citep{jin2026}. To this work we add one of the largest networks of the Middle East, observed when it was already mature, and records that cover every business taxpayer rather than a directory or a survey. What was known for Tehran itself came from house prices. \citet{yazdanifard2021} find that homes next to 45 new stations gained 3.7 percent, and \citet{forouhar2016} finds gains in the poorer south of the city and losses in the north.
+
+The paper also says something about measurement. Many administrative registers in developing countries record who files and where, but not when a business was founded or closed, and drives to register more taxpayers break their series. We fix the group of businesses in the year before the opening, separately for every opening year, so that neither entry nor a registration drive can change its composition. The method needs a list of filers by year and a postal code, and it can be used for other local investments as well.
+
+The next section describes the network and the data. Sections~\ref{sec:outcome} and~\ref{sec:strategy} explain what we measure and how we compare, Sections~\ref{sec:results} to~\ref{sec:light} present the results, Section~\ref{sec:policy} discusses them and Section~\ref{sec:conclusion} concludes.
+
+\section{The Tehran Metro and the Data}\label{sec:data}
+
+\subsection{The Network}
+
+Tehran is a city of close to nine million people in 22 municipal districts. Its first metro lines opened between 1999 and 2001. They grew around the old center and along the axis that runs through it from north to south, and at the end of 2014 the network had 78 stations, counting each interchange once. What came next is the subject of this paper. Between 2015 and 2024 another 61 stations opened, most of them on Line 3, which crosses the city from the southwest to the northeast, and on the new Lines 6 and 7 (Figure~\ref{fig:map} and Appendix Table~\ref{tab:tabA1_stations}). The years 2015 and 2016 belong mainly to Line 3. Line 7 had a troubled start. It opened in June 2017, closed again at the end of October and came back in steps from July 2018, and we date its stations by the return. Lines 6 and 7 have gone on adding stations since, and Lines 8 to 11 are in preparation.\footnote{In January 2026 the mayor said that contracts for another 171 kilometers had been awarded (Press TV, 13 January 2026).}
+
+Building a line takes years, and as far as we can tell from press reports work on all of these lines had begun by 2015. Most of the years that we see before an opening are therefore years of construction. Construction can be hard on shops, as \citet{ray2017} shows for Los Angeles, and part of what we measure after an opening may be the end of that strain.
+
+\begin{figure}[tbp]\centering
+\caption{New Stations and the Places They Serve}\label{fig:map}
+\includegraphics[width=0.92\textwidth]{figures/fig1_map.pdf}
+\fignotes{Each square is a cell of 500 meters. Colored cells had at least ten individual filers in 1392 and got their first station within 1 km in the years shown. Cells marked as not used had fewer than ten filers, or lie between 1 and 1.5 km from a station. Stations far outside the city are not drawn.}
+\end{figure}
+
+\subsection{Tax Records}
+
+Our main source is the register of business tax returns for the Iranian tax years 1392 to 1403, that is, from March 2013 to March 2025. Individuals who run a business file a return every year, whether they have a shop, a workshop or a professional office. Registered companies file a different one. For each business we know the years in which it filed and the postal code of its current address, which places it within a few hundred meters. We lay a grid of 500 meter squares over the city, 2,720 cells in all, and count businesses by cell and year. We use the returns only for such counts and averages, and nothing in what follows refers to a single taxpayer.
+
+Two features of the register shape the rest of the paper. It does not record when a business was founded or when it closed. And in the tax year 1400, which began in March 2021, a registration campaign raised the number of filers by 30 percent, from 369,000 to 481,000. The campaign was very uneven. It added 16 percent in District 12, around the old bazaar, and 64 percent in District 19 in the south (Appendix Figure~\ref{fig:filers}). Any outcome built on the total number of filers after that year measures the campaign as well.
+
+Registered companies come from a second set of records. We have their income tax returns from 1396, the first year in which these are complete, to 1403. They cover 84,000 companies in the first year and 106,000 in the last. Quarterly value added tax returns from 1388 and payroll lists from 1400 cover companies and individuals together. We use the companies in Section~\ref{sec:who}, and the sales and payroll records in the appendix.
+
+\subsection{Night Light and Other Data}
+
+We use two series of night light for the years 2013 to 2024. Both come from the VIIRS sensor and not from the older DMSP satellites, whose images are blurred and saturate in large cities \citep{gibson2021}. The first is the yearly composite produced for NOAA, from which stray light, fires and other outliers have been removed \citep{elvidge2021}. The second is Black Marble, NASA's own processing, corrected for moonlight and atmosphere \citep{roman2018}. We average both over the area of each cell. Population is from LandScan for 2015, one of the two sources that came closest to the census of 2016 among six that we compared. The built up share and a vegetation index come from satellite images of 2013 to 2015. Appendix~\ref{app:data} gives the details.
+
+\subsection{Served and Never Served Places}
+
+A cell is served from the tax year in which the first new station within one kilometer of its center comes into operation. One kilometer is a walk of about a quarter of an hour, and it is also close to the precision of our addresses. Cells that already had a station within that distance before 2015 are left out, since they were served before the expansion that we study. The comparison cells never have a station within one and a half kilometers. The ring in between is left out as well, because people do walk from there and because activity may move from just outside a circle to just inside it \citep{pogonyi2021}. We repeat the main results with a radius of 1.5 kilometers. To keep very small counts from driving the results, we use the cells that had at least ten individual filers in 1392. This leaves 335 served and 530 never served cells.
+
+\input{tables/tab1_balance}
+
+Stations did not go to average places. Served cells are four kilometers closer to the center than never served ones, more densely populated and somewhat brighter at night (Table~\ref{tab:tab1_balance}). Much of this is a difference between districts. Within a district, served and never served cells had about the same number of businesses in 1392 and about the same number of companies. They still differ in light and in their distance to the center and to the older stations, and we come back to this when we add controls.
+
+\section{Outcome}\label{sec:outcome}
+
+Consider the stations that open in year $g$. In every cell we fix the businesses that had filed at least one return by the year before, and we call them the established businesses of that cell. We then count how many of them file in each later year,
+\begin{equation}\label{eq:outcome}
+N^{g}_{ct}=\#\{\,i\in c:\ f_i\le g-1,\ A_{it}=1\,\},\qquad Y^{g}_{ct}=100\times\log\bigl(1+N^{g}_{ct}\bigr),
+\end{equation}
+where $f_i$ is the first year in which business $i$ files and $A_{it}$ is one if it files in year $t$. The same definition is applied to the never served cells for the same $g$. Differences in $Y$ are in log points times one hundred, which for the sizes we find are close to percent.
+
+Nothing that happens after the opening, whether the station itself or the campaign, can change who is in this group. The outcome is also close to what is promised when a station is announced, namely that the businesses of the neighborhood will do well enough to stay. It does not show entry, and we look at the total number of filers separately.
+
+\begin{figure}[tbp]\centering
+\caption{Businesses on File Before the Opening That Still File}\label{fig:raw}
+\includegraphics[width=0.74\textwidth]{figures/fig2_raw_shares.pdf}
+\fignotes{Raw shares, with no adjustment. For each opening year, the number of established businesses still filing is divided by their number in the year before the opening. The counts are summed over the cells of each group and averaged over opening years, with the number of served cells as weights. Later years rest on fewer openings.}
+\end{figure}
+
+Figure~\ref{fig:raw} shows the raw numbers. In places without a station, 85 percent of the established businesses file in the opening year, 69 percent two years later and 51 percent after five years. Near the new stations the shares are 88, 74 and 58 percent. Part of this gap reflects the kind of district in which stations were built, and the estimates below remove that part.
+
+Does a business that stops filing really close? The tax registry marks each taxpayer as active or inactive. Of the 532,000 individuals who had stopped filing by 1401, 75 percent are marked inactive, against 12 percent of the 489,000 who still filed in 1403. The match is good without being perfect, so we also use a stricter outcome, which counts a business as gone only if the registry marks it inactive and it never files again. What we follow in either case is the life of a business in the formal economy. A shop may go on working without filing, but then it is lost to the tax base as well.
+
+One more point about the data is worth keeping in mind. We see each business at its current address in every year. An established business that moved toward a new station is therefore counted there from the start, and a larger number of established businesses near a station can come from fewer closings or from such moves. For the street both are good news. For the city as a whole only the first is a net gain, and we return to this in Section~\ref{sec:policy}.
+
+\section{Empirical Strategy}\label{sec:strategy}
+
+\subsection{Comparing Served and Never Served Places}
+
+The openings are spread over ten years and their effect may grow with time. A regression with cell and year effects would then use places served early as a comparison for places served late, and it can go badly wrong \citep{goodmanbacon2021,dechaisemartin2020}. We follow \citet{callaway2021} instead and treat every opening year as an experiment of its own. Let $\Delta_{ct}^{g}=Y^{g}_{ct}-Y^{g}_{c,g-1}$ be the change in a cell since the year before the opening, and let $\overline{\Delta}{}^{\,g}_{d(c)t}$ be the mean of this change over the never served cells of the same district. The effect in year $t$ for the $n_g$ cells served in year $g$ is
+\begin{equation}\label{eq:att}
+ATT(g,t)=\frac{1}{n_g}\sum_{c:\,G_c=g}\Bigl(\Delta_{ct}^{g}-\overline{\Delta}{}^{\,g}_{d(c)t}\Bigr).
+\end{equation}
+We average these effects over opening years by the time $e=t-g$ since the opening,
+\begin{equation}\label{eq:agg}
+\theta(e)=\sum_{g}\frac{n_g}{\sum_{g'}n_{g'}}\,ATT(g,g+e),\qquad \bar\theta=\frac{1}{6}\sum_{e=0}^{5}\theta(e),
+\end{equation}
+where the sums run over the opening years that are observed $e$ years after the opening. Our headline number is $\bar\theta$, the simple mean of the effects in the opening year and the five years after it. Before the opening we report the change from one year to the next in place of the change since $g-1$. Years further out are shown in the figures, but they rest on few stations.
+
+Comparing within a district and year takes out whatever hit a whole district at the same time. This means the registration campaign of 1400 above all, but also the sanctions, inflation and pandemic of these years to the extent that they weighed on some districts more than on others. We ask for at least five never served cells in a district, which leaves 228 of the served cells and 747 cells in all.
+
+Cells around the same station share its fortunes, so inference is by station catchment, that is, by the group of cells that have the same nearest station. We use a cluster bootstrap with exponential weights \citep{rubin1981}. In each of 4,999 draws every catchment gets a weight from the exponential distribution with mean one, and the district averages in equation~(\ref{eq:att}), the effects and their averages are all computed again with these weights. The standard error is the standard deviation over the draws. We repeat the exercise with single cells as clusters and report the larger of the two standard errors.
+
+\subsection{Identifying Assumption}
+
+For these numbers to be the effect of the stations, the established businesses of served places would have had to go on filing at the same pace as those of never served places in their district, had no station come. No test can prove this, and tests before the opening have limited power \citep{roth2022}, but two checks help. Before the opening our outcome is simply the number of filers in the cell, since a business that files in an earlier year has by definition filed by the year $g-1$. The yearly changes before the opening thus tell us whether the number of businesses was moving in the same way in the two groups of places. They do not tell us how long businesses last. For that we use a second check. We date every opening two or three years too early, fix the group of established businesses at this false date, and follow it only until the real opening. If the stations had been sent to places where businesses were lasting longer anyway, these false openings would show an effect.
+
+\subsection{Instrument}
+
+The route of a line is drawn by planners, and planners may follow demand. The ends of a line and the points where it crosses other lines are harder to move, because they are set by the plan of the whole network. We join these fixed points by straight segments, 19 in all for Lines 3, 6 and 7, and look at the cells that happen to lie on them. The idea is an old one in the study of roads and railways \citep{chandra2000,banerjee2020,faber2014}. A cell is on a line if a segment passes within one kilometer of its center, from the year in which the real line opened along that stretch. Let $\Delta\bar Y_c$ be the mean outcome of a cell over all years after the line opened minus its outcome in the year before, and let $\Delta\bar D_c$ be the same change in an indicator for a real station within one kilometer. For the set $L$ of cells on a line, the estimate is the ratio of two comparisons with cells of the same district on no line \citep{dechaisemartin2018},
+\begin{equation}\label{eq:wald}
+\hat\beta=\frac{\sum_{c\in L}\bigl(\Delta\bar Y_c-\overline{\Delta\bar Y}_{d(c)}\bigr)}{\sum_{c\in L}\bigl(\Delta\bar D_c-\overline{\Delta\bar D}_{d(c)}\bigr)},
+\end{equation}
+where a bar with the subscript $d(c)$ is the mean over the cells of the district on no line in the same years. The numerator, divided by the number of cells in $L$, is the reduced form and the denominator the first stage. Cells within one kilometer of a fixed point are left out, because these points were not chosen by accident. Since the segments switch on when the real line opened, the instrument deals with where stations were put. It has nothing to say about when.
+
+A second version uses distance in place of circles. Let $S_{ct}$ be the share of the businesses that filed in 1392 and file again in year $t$, let $H_{ct}$ be the number of times that the distance to the nearest open station has been halved since 1392, and let $Z_{ct}$ be the same for the nearest open segment or older station. We estimate
+\begin{equation}\label{eq:dist}
+S_{ct}=\beta H_{ct}+\alpha_{d(c)t}+u_{ct}
+\end{equation}
+by two stage least squares with $Z_{ct}$ as the instrument for $H_{ct}$ and district by year effects $\alpha_{dt}$, and report $\beta$ in percent of the average share. Distances below 250 meters are set to 250 meters. Here all cells with at least ten filers in 1392 take part, except those around the fixed points.
+
+The usual worry is that straight lines between important places follow corridors that would have done well in any case. In the spirit of \citet{borusyak2023} we therefore compare the true lines with 500 sets of lines that were shifted sideways by three to five kilometers.
+
+\section{Results}\label{sec:results}
+
+\subsection{Established Businesses Last Longer Near New Stations}
+
+\begin{figure}[tbp]\centering
+\caption{Established Businesses Still Filing, by Year Since the Opening}\label{fig:event}
+\includegraphics[width=0.82\textwidth]{figures/fig3_main_path.pdf}
+\fignotes{Coefficients and 95 percent confidence intervals from the specification of Table~\ref{tab:tab2_main}, column (1). Before the opening (hollow) each point is the change from one year to the next, from year 0 on (filled) the change since the year before the opening. The numbers at the bottom are the served cells observed in each year. Year 9 rests on 43 cells and is in Appendix Table~\ref{tab:tabB1_yearly}.}
+\end{figure}
+
+\input{tables/tab2_main}
+
+Figure~\ref{fig:event} and Table~\ref{tab:tab2_main} give the main result. On average over the opening year and the next five, the number of established businesses still filing is 3.9 percent higher within a kilometer of a new station than in never served places of the same district (standard error 1.2). Little happens when the station opens. The gap is 1.0 percent in that year, 3.3 percent two years later and 6.4 percent after four. It widens by about one percent a year, which is what one would see if each year a few shops near the station came through that would have closed elsewhere. From the sixth year on the estimates rest mostly on the first stations of Line 3. Their standard errors are much larger and we do not read much into their shape.
+
+Before the opening, the number of businesses moved in much the same way in both groups of places. The yearly differences lie between 0.5 and 1.3 percent, and a joint test of the last three gives $p=0.58$. The false openings show no effect either. When stations are dated two or three years too early, the estimate is 0.6 percent (standard error 0.8) and 0.3 percent (0.9), while the true openings, followed for the same two or three years, give 1.8 percent (0.8) and 2.2 percent (1.1). Appendix Table~\ref{tab:tabB4_early} has these numbers for both distances and both measures of staying.
+
+The other columns of Table~\ref{tab:tab2_main} change one thing each. With controls for light, distance to the center, population, vegetation and the number of filers at the start the estimate is 4.1 percent, so the differences in Table~\ref{tab:tab1_balance} do not seem to be behind the result. Following the stations for up to eight years gives 4.7, and a radius of 1.5 kilometers gives 4.1. The stricter measure, which asks whether a business has closed for good, gives 3.2 percent (1.1). The total number of filers, in the last column, does not move. The estimate is 0.1 percent with a standard error of 1.8. Someone who looked only at the size of the tax register would have missed what happens inside it.
+
+\subsection{How Large Is the Effect?}
+
+An average served cell had 216 businesses on file in the year before its station opened. Of every hundred, 2.7 more are still there over the opening year and the next five (Appendix Table~\ref{tab:tabB8_per_hundred}). That is about six businesses per cell. If the same holds in all 335 served cells, it adds up to roughly 1,950 businesses, or some 34 for each of the 57 new stations that serve them. New arrivals do not visibly add to this number. Per hundred established businesses we find 1.4 fewer newcomers, with a standard error of 3.5, and a total that is 1.3 higher, with a standard error of 3.3. The data are too noisy to say whether a station raises or lowers the number of businesses around it. They do say that more of the old ones are among them.
+
+\subsection{Robustness}
+
+\begin{figure}[tbp]\centering
+\caption{The Main Estimate Under Other Choices}\label{fig:robust}
+\includegraphics[width=0.94\textwidth]{figures/fig4_robustness.pdf}
+\fignotes{Average effect over years 0 to 5 with 95 percent confidence intervals. Each row changes one part of the specification of Table~\ref{tab:tab2_main}, column (1). The dashed line marks the baseline for 1 km. All numbers are in Appendix Tables~\ref{tab:tabB2_versions} and~\ref{tab:tabB3_leaving_out}.}
+\end{figure}
+
+Figure~\ref{fig:robust} changes one choice at a time. Comparing served places only with places of the same size, or with places that were equally bright at night before the stations came, moves the estimate little. Comparing them with places that fall under the same tax office, or that lie at the same distance from the center, gives larger numbers, 6.0 and 7.0 percent, though in the second case the number of businesses had also moved differently before the opening ($p=0.03$). Comparing each of them with its nearest never served neighbors gives slightly smaller ones, between 3.5 and 4.1. If activity simply hopped from one side of the circle to the other, places further away should make a cleaner comparison and the estimate should fall. With comparison places at least two kilometers from any station it is 3.7 percent (1.4), about the same as before.
+
+No single group of stations carries the result alone, though not all of them count equally. Without Line 3, which opened first and is followed for longest, the estimate is 2.5 percent (1.2). Without any other line, or without the stations of any one year, it lies between 3.2 and 4.8 percent.
+
+Finally, we ask how often a network put down somewhere else would have given us such a result. We move all the new stations together by 2.5 to 6 kilometers, turn the network and sometimes mirror it, keep the real opening dates, and estimate again. Of the moved networks that serve enough cells, about one in two hundred gives a $t$ statistic as large as the real one (Appendix Figure~\ref{fig:moved}).
+
+\subsection{Straight Lines as an Instrument}
+
+\input{tables/tab3_instrument}
+
+\begin{figure}[tbp]\centering
+\caption{Straight Lines Between Terminals and Interchanges}\label{fig:iv}
+\includegraphics[width=0.96\textwidth]{figures/fig5_instrument.pdf}
+\fignotes{Panel a shows the 19 segments that join neighboring terminals and interchange stations of Lines 3, 6 and 7. Panel b shows the reduced form of Table~\ref{tab:tab3_instrument}, panel A, for 500 sets of lines, each shifted sideways by 3 to 5 km, and for the true lines.}
+\end{figure}
+
+Figure~\ref{fig:iv} draws the straight lines and Table~\ref{tab:tab3_instrument} uses them. Lying on one raises the chance of having a real station within a kilometer by 59 percentage points, so the instrument is strong. The number of established businesses still filing is 3.6 percent (1.4) higher in these cells, and the ratio of the two numbers is 6.1 percent (2.6). With a radius of 1.5 kilometers the first stage is stronger still and the answer is 4.2 percent (2.1). The version in distance is the most precise. Halving the distance to the nearest station raises the share of businesses still filing by 3.9 percent (1.2), against 2.7 percent (0.9) in a plain regression. Within one kilometer, none of the 500 shifted sets of lines gives a reduced form as large as the true one (Figure~\ref{fig:iv}, panel b).
+
+These estimates are somewhat larger than the simple comparison, though not by more than their standard errors allow. They describe neighborhoods that a line had to cross on its way between two fixed points, and they average over all years after the opening, when the effect has had time to grow. Limited to the first six years, the estimate within one kilometer is 5.2 percent (2.1). As in the simple comparison, the early stretches of Line 3 carry much of the weight. In the years before the lines opened, the differences between places on and off them are not jointly significant at the five percent level ($p=0.09$ within one kilometer and $0.24$ within one and a half). Appendix Table~\ref{tab:tabB5_instrument} has the estimates by line and with other comparison places.
+
+\section{Heterogeneity and Other Outcomes}\label{sec:who}
+
+\subsection{Small and Large, Center and Periphery}
+
+\input{tables/tab4_who_gains}
+
+\begin{figure}[tbp]\centering
+\caption{Paths for Other Outcomes and Groups}\label{fig:other}
+\includegraphics[width=0.98\textwidth]{figures/figA2_other_paths.pdf}
+\fignotes{Coefficients and 95 percent confidence intervals by year since the opening. Specification of Table~\ref{tab:tab2_main}, column (1), with a radius of 1.5 km in panel a and of 1 km elsewhere. Hollow points are changes from one year to the next, filled points changes since the year before the opening. Intervals that leave the frame are cut.}
+\end{figure}
+
+About six in a hundred individual businesses are large enough to sell under the value added tax. For them the estimate is 1.5 percent (3.1), for all others 3.9 percent (1.3), as Table~\ref{tab:tab4_who_gains} shows. The larger businesses are few, they had moved differently before the opening, and the difference between the two numbers is well within the noise. We can say that the gain is visible among small businesses and that we have no sign of it among large ones.
+
+New stations are often defended as a way to bring the outskirts closer to the opportunities of the center. We split the city at 11 kilometers from Imam Khomeini Square, its traditional heart. The effect is 4.0 percent (1.6) in the center and 3.9 percent (2.2) on the periphery, and with the wider circle it is 4.0 (1.5) and 3.9 (1.7). The instrument gives similar numbers for the two parts within one and a half kilometers, 5.0 and 4.4, though with standard errors of 2.9 (Appendix Table~\ref{tab:tabB10_groups}). Figure~\ref{fig:other} shows the yearly paths, with a slower start and a wider interval on the periphery. Nothing suggests that small businesses in the outer districts are left out.
+
+The last two columns ask whether a station matters more where there was none before or where it completes a network. Places within 2.5 kilometers of a station that was open before 2015 gain 7.3 percent (2.8), more distant ones 2.5 percent (1.5). The difference is significant with the wider circle (5.5, standard error 2.6) and falls short of it with the tighter one, and the instrument puts the two groups in different orders in the two circles. House prices in Tehran rose more where public transport had been poor \citep{yazdanifard2021}. For a home, what counts may be having a station at all. For a shop, it may be the number of places from which customers can now come, and a new station that connects to many old ones brings more of them. We offer this as a reading that other cities could test.
+
+\subsection{Companies}
+
+\input{tables/tab5_companies}
+
+Registered companies differ from individual businesses. They are larger, their registered address is often an office, and one would expect them to depend less on the people who walk past. Their returns are complete only from 1396, so we study the stations opened from 2018 on. In the simple comparison companies near new stations also last longer, by 4.7 percent (2.1), as Table~\ref{tab:tab5_companies} shows. The instrument, however, gives 1.6 percent (2.1). The estimate also turns small or negative when companies are compared with those under the same tax office, at the same distance from the center or in the nearest cells, and there is no effect when we count a company as gone only if it has closed for good (Appendix Table~\ref{tab:tabB6_companies}). For individual businesses over the same stations and years the comparison gives 2.7 percent (1.2), and here too the instrument gives less, 1.7 percent (1.4). Taking individuals and companies together, the two methods give 2.5 percent (1.2) and 0.4 percent (1.4). The gain that we can stand behind is that of small businesses run by individuals. For companies we see a hint in one comparison and do not claim an effect.
+
+\subsection{Sales, Jobs and New Businesses}
+
+One would like to know whether the businesses that stay also sell more or hire more. The records are thinner here (Appendix Table~\ref{tab:tabB7_other_outcomes}). Sales of individual businesses are recorded for part of the returns and only up to 1398. In those years they point upward near the new stations, by 9.1 percent (4.1) for the cell as a whole and by 6.5 percent (3.5) for the same business. Sales under the value added tax, jobs and wages do not move. With a dozen outcomes on the table, none of these numbers passes a correction for the number of tests. Nor do we see a significant change in the yearly rates at which all filers, old and new together, stop filing or begin. The first signs on sales fit the idea that a station brings customers, but we would not rest an argument on them.
+
+\section{Night Lights}\label{sec:light}
+
+\input{tables/tab6_night_lights}
+
+\begin{figure}[tbp]\centering
+\caption{Night Light and Businesses}\label{fig:light}
+\includegraphics[width=\textwidth]{figures/fig6_night_lights.pdf}
+\fignotes{Panel a shows the mean of the NOAA composites of 2013 and 2014 and the stations opened between 2015 and 2024. Panel b shows the effects by year since the opening for businesses and for light in the cells of the tax sample, compared with never served cells of the same district that were equally bright in 2013 and 2014, with 95 percent confidence intervals. Hollow points are changes from one year to the next.}
+\end{figure}
+
+Night light is the usual measure of local activity where business records are missing \citep{henderson2012}. Since we have both for the same cells, we can ask whether it would have led to the same conclusion.
+
+It would not. Panel A of Table~\ref{tab:tab6_night_lights} uses exactly the cells and the comparison of our main result. Where 3.9 percent more of the established businesses remain, light is lower by about one and a half percent in both series, with standard errors of about the same size. When we compare places that were equally bright before the stations came, the effect on businesses is 4.5 percent and the effect on light is close to zero, $-0.1$ percent (1.9) in one series and $-0.7$ (1.5) in the other. Figure~\ref{fig:light} shows the two paths drifting apart.
+
+Panel B takes every cell of the city. In the simplest comparison light falls near the new stations by about two percent. But stations went to brighter places, and light was already falling behind there in the year before the opening, by 1.3 percent (0.4). Once we compare equally bright places, or control for the starting conditions, the effect lies between $-0.8$ and 0.2 percent and is nowhere near significant. The straight lines say the same, though with less precision. Splitting the city into center and periphery does not bring out a gain on either side (Appendix Table~\ref{tab:tabB9_light}). In the center light is lower within one and a half kilometers, but clearly so in only one of the two series, and in places whose light had moved differently before the opening. The two series are processed by different teams and still agree closely, with a correlation of 0.98 or more across cells in every year, so the result does not depend on the product.
+
+Panel C gives the reason. Ten percent more businesses go together with 0.2 percent more light when we compare places, and with no more light at all when we follow the same place over time. A gain of four percent in the number of small businesses that remain is far below what a satellite can notice in a city that is lit all night. Within a city, and for changes of this size, night light is not a substitute for business records.
+
+\section{Discussion}\label{sec:policy}
+
+The timing of the effect matters for evaluation. In the opening year it is one percent and cannot be told from zero, and four years later it is six times as large. A study that stops after the opening year would conclude that the station did nothing for local business.
+
+The size of the effect is modest. It amounts to some thirty businesses per station, which is a benefit beside the time saved by passengers and not a reason to build a station by itself. We find no sign that new stations raise the number of businesses around them and no solid evidence that they help registered companies. A city that hopes for new shops and offices around its stations probably needs other measures besides the line, for instance on permits or zoning. The effect is about as large in the outer districts as in the center, so it is not confined to the middle of the city.
+
+The result also shows what tax registers can do. They were not made for research, they have no founding dates, and a registration campaign broke their series. In Egypt a recent review found limits in every available source on firm dynamics and firm identifiers that differ from one dataset to the next \citep{oecd2026}. A comparison that asks only for a list of filers by year and a postal code can still be carried out with most registers of this kind. Work with tax authorities in other countries has shown how much can be learned from them \citep{pomeranz2019}.
+
+Some things remain open, and most of them can be settled with records that exist. We see each business at its current address, so we cannot tell a shop that stayed from an established one that moved closer to a station. A history of addresses would separate the two, and with them the gain of the city from the gain of the neighborhood. Our records begin in 1392, which leaves a short window before the first openings of Line 3 and a longer one before those of Lines 6 and 7, and each new year of returns will let us follow the later stations further. We study formal businesses only, and sales and jobs are recorded for fewer years than filing itself. We plan to come back to these points as the data grow.
+
+\section{Conclusion}\label{sec:conclusion}
+
+This paper followed the businesses that were already there when a metro station opened nearby, in a city that had a large network. The number of these businesses still filing is close to four percent higher near the new stations over the opening year and the next five. The effect builds up slowly, it is found in the outer districts as well as in the center, and it is there when we replace the real route by straight lines. We see it among businesses run by individuals and cannot confirm it for registered companies. We cannot detect a change in the total number of businesses, and night lights do not show the effect.
+
+Two questions follow for later work. One is whether the businesses that stay also sell more, which our records cover only until 1398. The other is how much of the gain near the stations comes from businesses that would have closed and how much from businesses that moved closer, which a history of addresses would show.
+
 \singlespacing
-\bibliographystyle{apalike}
+\bibliographystyle{plainnat}
 \bibliography{refs}
+
 \clearpage
 \appendix
+\renewcommand{\thesection}{\Alph{section}}
 \renewcommand{\thetable}{A.\Roman{table}}\setcounter{table}{0}
-\renewcommand{\thefigure}{B.\Roman{figure}}\setcounter{figure}{0}
-\input{appendix}
+\renewcommand{\thefigure}{A.\Roman{figure}}\setcounter{figure}{0}
+\onehalfspacing
+
+\section{Appendix: Data}\label{app:data}
+
+\textit{Stations.} The list of stations and their opening dates comes from the chronology of UrbanRail.Net, and for about half of the new stations we checked the date against a second source, mostly press reports in Persian. A station counts from the date on which it came into lasting operation. This matters only for Line 7, which ran for a few months in 2017 before it closed and came back in steps from July 2018. The Iranian tax year begins around 21 March. A station belongs to the tax year that begins in the calendar year of its opening, so that a station opened in February 2016 counts from the tax year 1395, which began in March of that year. The year before the opening is the last tax year before that. Table~\ref{tab:tabA1_stations} lists the new stations.
+
+\textit{Individual business returns.} The returns come from two systems, one for the years 1392 to 1398 and one for 1399 to 1403, which we link through the registration code of each taxpayer. Returns are placed on the map by the first digits of the postal code of the current registered address. Between 92 and 93 percent can be located, with an error of roughly 100 to 400 meters. The number of filers in the grid is between 324,000 and 372,000 in the years before the campaign, 481,000 in 1400 and 545,000 in 1401 (Figure~\ref{fig:filers}).
+
+\textit{Companies, value added tax and payroll.} A company files in a year if the register holds a return or an assessed record for it. Returns before 1396 are incomplete, so all results for companies use the openings from 2018 on, whose base year is 1396 or later. Value added tax returns are quarterly and cover the years 1388 to 1403. Payroll lists give the number of employees and the wage bill of each employer from 1400 to 1403.
+
+\textit{Closed for good.} The registry marks taxpayers as active or inactive at the time of our extract. We count a business as closed for good by year $t$ if it is marked inactive and files no return in $t$ or later. Among companies the mark is less reliable. Of those that had stopped filing by 1401, 52 percent are marked inactive, against 3 percent of those that still filed in 1403.
+
+\textit{Night light.} The NOAA series is the masked annual composite, version 2.1 for 2013 to 2021 and version 2.2 for 2022 to 2024. The NASA series is the mean of the clear and snow free nights of each year in the daily product VNP46A2. The value of a cell is the mean of the pixels that it covers, weighted by the area in common. Light is measured by calendar year and is set beside the tax year that begins in it.
+
+\textit{Population and other conditions.} We compared six global population grids with the census of 2016 by municipal district. LandScan for 2015 and the 2025 edition of WorldPop came closest, and we use the first. The built up share is from the Global Human Settlement Layer for 2015 and the vegetation index from MODIS for 2013 and 2014. Distance to the center is measured from Imam Khomeini Square.
+
+\begin{figure}[tbp]\centering
+\caption{Taxpayers Filing and the Registration Campaign of 1400}\label{fig:filers}
+\includegraphics[width=0.92\textwidth]{figures/figA1_filers.pdf}
+\fignotes{Panel a gives the number of individual businesses and of registered companies that file a return and can be placed in one of the 2,720 cells. Company returns are complete from 1396. Panel b gives the growth in the number of individual filers between the tax years 1399 and 1400 in each municipal district.}
+\end{figure}
+
+\input{tables/tabA1_stations}
+
+\clearpage
+\section{Appendix: Further Results}\label{app:results}
+
+Table~\ref{tab:tabB1_yearly} gives the yearly coefficients behind the figures. Table~\ref{tab:tabB4_early} dates the openings two or three years too early. Within one kilometer the false openings show no effect, and within one and a half kilometers the one dated two years early gives 1.6 percent (0.8). Table~\ref{tab:tabB8_per_hundred} sets stayers against newcomers. Tables~\ref{tab:tabB2_versions} and~\ref{tab:tabB3_leaving_out} report the numbers behind Figure~\ref{fig:robust}, and Figure~\ref{fig:moved} the networks put down somewhere else. Table~\ref{tab:tabB5_instrument} shows the instrument in other versions, Table~\ref{tab:tabB10_groups} the groups of businesses and places with and without the instrument, Table~\ref{tab:tabB6_companies} the companies, Table~\ref{tab:tabB7_other_outcomes} the other outcomes and Table~\ref{tab:tabB9_light} night light by distance and part of the city.
+
+\input{tables/tabB1_yearly}
+\input{tables/tabB4_early}
+\input{tables/tabB8_per_hundred}
+\input{tables/tabB2_versions}
+\input{tables/tabB3_leaving_out}
+
+\begin{figure}[tbp]\centering
+\caption{Stations Put Down Somewhere Else}\label{fig:moved}
+\includegraphics[width=0.92\textwidth]{figures/figA3_moved_networks.pdf}
+\fignotes{All new stations are moved together by 2.5 to 6 km in a random direction, turned and possibly mirrored, 1,000 times, and keep their real opening years. Cells within 1.5 km of a real station are left out, and networks that serve fewer than 40 cells are dropped, which leaves 819 networks in panel a and 981 in panel b. Each estimate is divided by its own standard error, clustered by the catchments of that network. The share of networks with a larger ratio in absolute value is 0.005 in panel a and 0.002 in panel b. When the estimates themselves are compared, without regard to how precise they are, the shares are 0.18 and 0.10, because moved networks serve fewer cells and give noisier numbers.}
+\end{figure}
+
+\input{tables/tabB5_instrument}
+\input{tables/tabB10_groups}
+\input{tables/tabB6_companies}
+\input{tables/tabB7_other_outcomes}
+\input{tables/tabB9_light}
+
 \end{document}

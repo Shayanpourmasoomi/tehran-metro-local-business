@@ -1,0 +1,27 @@
+\begin{table}[tbp]\centering
+\caption{Which Businesses and Which Places}\label{tab:tab4_who_gains}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & \multicolumn{2}{c}{Registered for VAT} & \multicolumn{2}{c}{Part of the city} & \multicolumn{2}{c}{Earlier network} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & No & Yes & Center & Periphery & Near & Far \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A. Station within 1 km}} \\
+\quad New station & 3.85\sym{***} & 1.48 & 4.04\sym{**} & 3.90\sym{*} & 7.27\sym{***} & 2.54\sym{*} \\
+ & (1.31) & (3.06) & (1.64) & (2.17) & (2.81) & (1.50) \\
+\quad Difference & \multicolumn{2}{c}{2.37\hspace{1.4em}(3.33)} & \multicolumn{2}{c}{0.14\hspace{1.4em}(2.72)} & \multicolumn{2}{c}{4.73\hspace{1.4em}(3.19)} \\
+\quad Test before opening, $p$ & 0.823 & 0.005 & 0.318 & 0.756 & 0.364 & 0.531 \\
+\quad Served cells & 228 & 34 & 148 & 68 & 46 & 127 \\[4pt]
+\multicolumn{7}{l}{\textit{Panel B. Station within 1.5 km}} \\
+\quad New station & 4.24\sym{***} & 3.15 & 4.03\sym{***} & 3.90\sym{**} & 8.19\sym{***} & 2.65\sym{**} \\
+ & (1.20) & (2.56) & (1.51) & (1.69) & (2.35) & (1.18) \\
+\quad Difference & \multicolumn{2}{c}{1.09\hspace{1.4em}(2.83)} & \multicolumn{2}{c}{0.13\hspace{1.4em}(2.26)} & \multicolumn{2}{c}{5.54\sym{**}\hspace{1.4em}(2.63)} \\
+\quad Test before opening, $p$ & 0.918 & 0.104 & 0.149 & 0.860 & 0.446 & 0.019 \\
+\quad Served cells & 306 & 50 & 187 & 108 & 51 & 203 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: Outcome and estimator as in Table~\ref{tab:tab2_main}, column (1), run separately for each group with the never served cells of the same group as comparison. Columns (1) and (2) follow the individual businesses that did not sell, or sold, under the value added tax in the year before the opening, in cells with at least ten such businesses in 1392. The center is the area within 11 km of Imam Khomeini Square. Near means less than 2.5 km from a station that was open before 2015. The standard error of a difference treats the two groups as independent. Standard errors in parentheses come from a cluster bootstrap with 4,999 draws and are the larger of those clustered by station catchment and by cell. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.\end{minipage}
+\end{table}

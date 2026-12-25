@@ -3,9 +3,15 @@
 **Shayan Pourmasoomi** and **Saeed Tajrishy**
 Graduate School of Management and Economics, Sharif University of Technology
 
-Do new metro stations help the businesses around them in a city that already has a large metro network? Between 2015 and 2024 Tehran opened 61 stations beside the 78 that were already running. This project follows the tax returns of all individual business taxpayers in the city. It takes the businesses that were on file before a station opened and asks whether more of them are still filing in the years that follow than in similar places that got no station.
+*Working paper, December 2026.* [Read the paper (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansions_Tehran.pdf)
 
-More of them are. Within one kilometer of a new station the number of established businesses still filing is 3.9 percent higher, on average over the opening year and the next five. The gap opens slowly, from about one percent in the first year to six percent after four. Straight lines between the terminals and interchanges of the network, used as an instrument for the real route, lead to the same conclusion. The gain is visible among small businesses run by individuals, in the center and on the periphery alike. For registered companies the evidence is weak, there is no measurable change in the total number of businesses, and night light around the same stations shows no reaction.
+## Abstract
+
+This paper studies what happens to existing businesses when a metro station opens nearby. Between 2015 and 2024 Tehran added 61 stations to a network that already had 78. We use the tax returns of all individual business taxpayers in the city, most of them small, and follow those who had filed before a station opened. Over the opening year and the next five, the number of them still filing is on average 3.9 percent higher within one kilometer of a new station than in parts of the same district with no station nearby. The difference is about one percent in the opening year and six percent four years later. When we use straight lines between terminals and interchange stations as an instrument for the route, the estimates are 4.2 to 6.1 percent, depending on the distance considered. The effect is similar in the center and in the outer districts. We find no clear effect for registered companies and cannot detect a change in the total number of taxpayers. Night lights, which are often used where business records are missing, do not pick up the effect. An evaluation carried out in the first year or two, or one based on night lights alone, would miss much of it.
+
+**JEL:** R41, R12, O18, H54, L26
+
+## Main result
 
 ![Established businesses still filing, by year since the station opened](figures/fig3_main_path.png)
 
@@ -30,7 +36,7 @@ The unit is a cell of 500 meters. Stations that open in the same year are compar
 
 ## The paper
 
-The [draft of November 2026 (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansions_Tehran.pdf) is in `paper/`, and its text is being revised. The code, estimates, tables and figures in the other folders belong to the revision of December 2026 and differ from that draft in four ways. The list of stations has been completed and corrected. The main distance to a station is one kilometer, with one and a half kilometers as a check. The returns of registered companies, quarterly value added tax returns and payroll lists have been added. Night light has been rebuilt from the NOAA yearly composites and from NASA's Black Marble. The repository as it stood with the draft, including the code behind it, [can be opened here](https://github.com/Shayanpourmasoomi/tehran-metro-local-business/tree/d34389da97ba90b90c980aee997731a9b2504713).
+The [paper (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansions_Tehran.pdf) and its LaTeX source are in `paper/`. This version of December 2026 replaces the draft of November 2026. It uses a completed and corrected list of stations, a main distance of one kilometer, the returns of registered companies, quarterly value added tax returns and payroll lists, and night light from the NOAA yearly composites and NASA's Black Marble. The November draft, with the code behind it, [can be opened here](https://github.com/Shayanpourmasoomi/tehran-metro-local-business/tree/d34389da97ba90b90c980aee997731a9b2504713).
 
 ## Contents
 
@@ -41,7 +47,7 @@ The [draft of November 2026 (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansi
 | `results/` | Every estimate, one file per topic (CSV) |
 | `tables/` | The tables, written by `code/tables.py` from the files in `results/` (LaTeX) |
 | `figures/` | The figures, drawn by `code/figures.py` from the files in `results/` and `data/` (PNG and PDF) |
-| `paper/` | The draft of November 2026 and its LaTeX source |
+| `paper/` | The paper (PDF) and its LaTeX source |
 
 | Program | What it does | Tables and figures |
 |---|---|---|
@@ -60,7 +66,7 @@ The [draft of November 2026 (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansi
 
 ## Running the code
 
-The programs need Python 3.11 or later and the packages in `requirements.txt`. `tables.py` and `figures.py` run with the files in this repository, except for the map of the sample, which is left out without the cell panels. The numbered programs need the tax records described below. With these in place, `bash code/run_all.sh` rebuilds everything in less than ten minutes.
+The programs need Python 3.11 or later and the packages in `requirements.txt`. `tables.py` and `figures.py` run with the files in this repository, except for the map of the sample, which is left out without the cell panels. The numbered programs need the tax records described below. With these in place, `bash code/run_all.sh` rebuilds everything in less than ten minutes. `bash paper/latex/run.sh` then takes the new tables and figures and builds the paper.
 
 ## Data availability
 

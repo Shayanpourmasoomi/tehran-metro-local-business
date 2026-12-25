@@ -1,0 +1,25 @@
+\begin{table}[tbp]\centering
+\caption{Places With and Without a New Station}\label{tab:tab1_balance}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+ & Served & Never & Difference & Within & Standard \\
+ &  & served & (s.d.) & districts & error \\
+\midrule
+Individual businesses on file, 1392 & 196 & 152 & 0.21 & $-$2.5 & (14.0) \\
+Log individual businesses, 1392 & 4.83 & 4.51 & 0.31 & 0.11 & (0.09) \\
+Registered companies on file, 1396 & 55.6 & 33.6 & 0.30 & 4.1 & (4.1) \\
+Night light, 2013 and 2014 & 47.9 & 44.1 & 0.33 & 3.2\sym{**} & (1.4) \\
+Population of the cell, 2015 & 5,030 & 3,512 & 0.61 & 414.6 & (331.1) \\
+Built up share of the cell, 2015 & 0.38 & 0.34 & 0.35 & 0.02\sym{*} & (0.01) \\
+Vegetation index, 2013 and 2014 & 0.15 & 0.16 & $-$0.14 & 0.00 & (0.00) \\
+Distance to Imam Khomeini Square (km) & 7.8 & 11.7 & $-$1.07 & $-$1.7\sym{***} & (0.4) \\
+Distance to a station open before 2015 (km) & 2.7 & 3.4 & $-$0.50 & $-$0.9\sym{***} & (0.3) \\
+\midrule
+Cells & 335 & 530 &  &  &  \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: The sample is the 500 meter cells with at least ten individual filers in 1392 (March 2013 to March 2014) and no station opened before 2015 within 1 km. Served cells had a first new station within 1 km between 2015 and 2024; never served cells have no station within 1.5 km. Column (3) is the difference in means divided by the square root of the average of the two variances. Column (4) is the coefficient on served cells in a regression with district effects, with standard errors clustered by station catchment in column (5). Night light is the yearly NOAA composite in nW/cm$^2$/sr, population is LandScan 2015, the built up share is from the Global Human Settlement Layer and the vegetation index from MODIS. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.\end{minipage}
+\end{table}

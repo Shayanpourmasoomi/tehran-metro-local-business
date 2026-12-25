@@ -108,7 +108,7 @@ def main():
           OUTCOME + ', in columns (1) to (4); businesses that filed in the year before the opening and are not closed for good in the tax registry, in column (5); and all individual filers of the cell, in column (6). '
           'Each coefficient is the average over the years shown of the effects by year since opening, from the estimator of \\citet{callaway2021} applied by opening year, net of the mean of the never served cells of the same district and year. '
           'Units are log points times 100, close to percent. Cells near a station opened before 2015 are left out. Column (2) adds night light in 2013 and 2014, distance to the center, population, vegetation and the number of filers in 1392 '
-          'with the doubly robust estimator of \\citet{santanna2020}. The test before opening is a joint test of the three yearly coefficients before the opening. ' + ERRORS + ' ' + STARS)
+          'with the doubly robust estimator of \\citet{santanna2020}. The test before opening is a joint test of the three yearly coefficients before the opening. ' + ERRORS.replace('4,999 draws', '4,999 draws (299 in column (2))') + ' ' + STARS)
 
 
 def instrument():
@@ -135,7 +135,7 @@ def instrument():
           'interchange stations of Lines 3, 6 and 7, from the year in which the line opened along that stretch. Columns (2) and (3) compare cells on a line with cells of the same district on no line, averaged over all years after that date; column (4) is their ratio. '
           'Cells within 1 km of a terminal or interchange station and cells near a station opened before 2015 are left out. In panel C the outcome is the share of the businesses of 1392 that still file in each year from 1393 to 1403, '
           'the regressor is the change since 1392 in the log distance to the nearest open station, the instrument is the same change for the nearest open straight line, and district by year averages are removed; cells within 1 km of a terminal or interchange station are again left out, and the effect is in percent of the average share. '
-          'The shifted lines $p$ value is the share of 500 sets of lines, all moved sideways by 3 to 5 km, whose reduced form is at least as far from the average as the true one. ' + ERRORS + ' ' + STARS)
+          'The shifted lines $p$ value is the share of 500 sets of lines, all moved sideways by 3 to 5 km, whose reduced form is at least as far from the average as the true one. ' + ERRORS.replace('4,999 draws', '4,999 draws (999 in panel C)') + ' ' + STARS)
 
 
 PAIRS = [('Not registered for VAT', 'Registered for VAT'), ('Centre (within 11 km)', 'Periphery'), ('1 to 2.5 km from the earlier network', 'More than 2.5 km')]
@@ -219,7 +219,7 @@ def lights():
           'Panels A and B show the effect of a new station within 1 km on the outcome of Table~\\ref{tab:tab2_main}, column (1), and on $100\\times\\log$ of the mean night light of the cell, years 0 to 5. NOAA is the yearly composite without outliers and background light, '
           'NASA the mean of the clear nights in the Black Marble series. Equally bright compares cells of the same district and the same fifth of light in 2013 and 2014. Starting conditions are light in 2013 and 2014, distance to the center, population and vegetation. '
           'In panel B a never served cell has no station within 1 km. Panel C gives the percent difference in light that goes with ten percent more individual filers, 2013 to 2024, within districts and years, in cells with at least ten filers in every year; column (4) then counts all cells. '
-          + ERRORS + ' ' + STARS)
+          + ERRORS.replace('Standard errors in parentheses come', 'Standard errors in parentheses are clustered by station catchment in panel C. In panels A and B they come').replace('4,999 draws', '4,999 draws (299 with starting conditions)') + ' ' + STARS)
 
 
 # ---------------------------------------------------------------- tables of the appendix

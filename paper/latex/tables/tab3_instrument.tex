@@ -1,0 +1,33 @@
+\begin{table}[tbp]\centering
+\caption{Straight Lines as an Instrument for the Route}\label{tab:tab3_instrument}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Comparison & Reduced form & First stage & Instrument \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A. Station within 1 km}} \\
+\quad Effect & 3.89\sym{***} & 3.58\sym{***} & 0.59\sym{***} & 6.06\sym{**} \\
+ & (1.16) & (1.36) & (0.05) & (2.56) \\
+\quad First stage $F$ &  &  & 149 &  \\
+\quad Shifted lines, $p$ &  & 0.002 &  &  \\
+\quad Cells near a station or line & 228 & 205 & 205 & 205 \\
+\quad Cells & 747 & 1,036 & 1,036 & 1,036 \\[4pt]
+\multicolumn{5}{l}{\textit{Panel B. Station within 1.5 km}} \\
+\quad Effect & 4.07\sym{***} & 3.38\sym{**} & 0.80\sym{***} & 4.21\sym{**} \\
+ & (1.05) & (1.67) & (0.03) & (2.12) \\
+\quad First stage $F$ &  &  & 540 &  \\
+\quad Shifted lines, $p$ &  & 0.010 &  &  \\
+\quad Cells near a station or line & 307 & 228 & 228 & 228 \\
+\quad Cells & 826 & 790 & 790 & 790 \\[4pt]
+\multicolumn{5}{l}{\textit{Panel C. Distance to the nearest station halved}} \\
+\quad Effect & 2.67\sym{***} & 2.72\sym{***} & 0.70\sym{***} & 3.90\sym{***} \\
+ & (0.95) & (0.81) & (0.03) & (1.20) \\
+\quad First stage $F$ &  &  & 404 &  \\
+\quad Shifted lines, $p$ &  & 0.002 &  &  \\
+\quad Cells & 1,383 & 1,383 & 1,383 & 1,383 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\setstretch{1}\textit{Notes}: In panels A and B the outcome is as in Table~\ref{tab:tab2_main}, column (1), which column (1) repeats. The instrument is one for cells within the stated distance of a straight line between two neighboring terminals or interchange stations of Lines 3, 6 and 7, from the year in which the line opened along that stretch. Columns (2) and (3) compare cells on a line with cells of the same district on no line, averaged over all years after that date; column (4) is their ratio. Cells within 1 km of a terminal or interchange station and cells near a station opened before 2015 are left out. In panel C the outcome is the share of the businesses of 1392 that still file in each year from 1393 to 1403, the regressor is the change since 1392 in the log distance to the nearest open station, the instrument is the same change for the nearest open straight line, and district by year averages are removed; cells within 1 km of a terminal or interchange station are again left out, and the effect is in percent of the average share. The shifted lines $p$ value is the share of 500 sets of lines, all moved sideways by 3 to 5 km, whose reduced form is at least as far from the average as the true one. Standard errors in parentheses come from a cluster bootstrap with 4,999 draws (999 in panel C) and are the larger of those clustered by station catchment and by cell. $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.\end{minipage}
+\end{table}
