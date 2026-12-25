@@ -26,6 +26,7 @@ All files here are public. Coordinates `x` and `y` are in meters (UTM zone 39N, 
 | `first_opening` | Date of the first opening |
 | `in_operation_from` | Date from which the station was in lasting operation. It differs from the first opening only on Line 7, which closed on 30 October 2017 and came back in steps from July 2018 |
 | `year_in_operation` | Year of that date |
+| `in_city` | 1 if the station lies in one of the 2,720 cells of the city. The paper counts these: 70 opened before 2015 and 57 from 2015 to 2024 |
 | `source` | Source of the date. Where a second source is named, the date in the chronology of UrbanRail.Net was checked against it |
 
 ## straight_lines.csv, one row per segment (19)

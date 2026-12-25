@@ -48,7 +48,7 @@ for r, g in NEW.items():
 save(rows, 'balance')
 
 # the network and the number of filers
-st = city.stations
+st = city.stations[city.stations.in_city == 1]            # stations outside the city are not counted
 save([dict(year=y, before_2015=int(st.old.sum()), new=int(((st.old == 0) & (st.year_in_operation <= y)).sum()))
       for y in range(2014, 2026)], 'network')
 save([dict(tax_year=int(y), individuals=int(individuals.filers[:, j].sum()),

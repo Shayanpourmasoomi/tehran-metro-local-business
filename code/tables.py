@@ -225,17 +225,17 @@ def lights():
 # ---------------------------------------------------------------- tables of the appendix
 def stations():
     t = pd.read_csv(s.DATA / 'stations.csv')
-    t = t[(t.old == 0) & (t.year_in_operation <= 2024)].sort_values(['line', 'in_operation_from'])
+    t = t[(t.old == 0) & (t.year_in_operation <= 2024) & (t.in_city == 1)].sort_values(['line', 'in_operation_from'])
     cells = [[q.station.replace('&', r'\&').replace(' (Khanevadeh Hospital)', '').replace('Emam ', 'Imam ').replace('Airport Terminal ', 'Airport '), str(q.line), q.in_operation_from[:7], str(int(q.year_in_operation) - s.TO_CALENDAR)] for q in t.itertuples()]
     half = (len(cells) + 1) // 2
     body = [line(*a, '', *b) for a, b in zip(cells[:half], cells[half:] + [[''] * 4] * (2 * half - len(cells)))]
     twice = t[(t.first_opening != t.in_operation_from)]
     second = int((t.source != 'urbanrail.net').sum())
-    write('tabA1_stations', 'New Stations, 2015 to 2024', '@{}lcccclccc@{}',
+    write('tabA1_stations', 'New Stations in the City, 2015 to 2024', '@{}lcccclccc@{}',
           [line(*['Station', 'Line', 'Opened', 'Tax year'], '', *['Station', 'Line', 'Opened', 'Tax year'])], body,
-          f'An interchange station is counted once. Dates are from the chronology of UrbanRail.Net, checked for {second} of the {len(t)} stations against a second source, mostly press reports in Persian. '
+          f'An interchange station is counted once. Four stations that opened outside the city in these years are not listed: Shahr-e Aftab, Imam Khomeini Airport, Parand and Garmdareh. None of them is near a cell used in the tax results. Dates are from the chronology of UrbanRail.Net, checked for {second} of the {len(t)} stations against a second source, mostly press reports in Persian. '
           'The tax year is the Iranian year that begins in the calendar year of the opening. Line 7 opened in June 2017, closed on 30 October 2017 and came back in steps from July 2018, and its stations count from the date on which they were in lasting operation; '
-          f'{["", "one", "two", "three", "four", "five", "six", "seven", "eight"][len(twice)]} of them ({", ".join(twice.station)}) had first opened between June and September 2017. Two more stations opened in 2025, after the period of the tax data, and cells near them are not used for comparison.', size='footnotesize', gap='3pt')
+          f'{["", "one", "two", "three", "four", "five", "six", "seven", "eight"][len(twice)]} of them ({", ".join(twice.station)}) had first opened between June and September 2017. Two more stations in the city opened in 2025, after the period of the tax data, and cells near them are not used for comparison.', size='footnotesize', gap='3pt')
 
 
 def yearly():
