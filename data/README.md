@@ -35,7 +35,7 @@ The straight segments between the fixed points of Lines 3, 6 and 7, with their e
 
 ## planned_lines.csv, one row per piece of a route (Lines 8 to 11)
 
-The planned routes of the four lines that had not opened by the end of the tax data, traced from a network map of the metro company and placed on real coordinates with 20 running stations. The typical error of a position is about 200 meters.
+The planned routes of the four lines that had not opened by the end of the tax data. They were traced from a network map of the metro company and placed on real coordinates with 20 running stations. The map shows an older eastern part of Line 10, which was drawn again after the present list of its 35 stations, along the Sadr and Babaei highways through Nobonyad. In the last step each route was moved so that it passes through the running stations that it will share with other lines. Before this step it missed them by 180 meters (median).
 
 ## night_lights.csv, one row per cell and year (2013 to 2025)
 

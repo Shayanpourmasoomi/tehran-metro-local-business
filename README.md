@@ -62,7 +62,7 @@ The [paper (PDF)](paper/Pourmasoomi_Tajrishy_2026_Metro_Expansions_Tehran.pdf) a
 | `09_business_level.py` | Sales, rent, payroll and yearly turnover, business by business | `tabB7` |
 | `10_chance_tests.py` | The whole network put down somewhere else, 1,000 times | `figA3` |
 | `11_further_checks.py` | Distance in rings, other years and dates, errors by municipal district, differences before the opening carried on | `tabB11`, `tabB12` |
-| `12_planned_lines.py` | Places on the planned Lines 8 to 11, not open yet, as the comparison group | `tabB13` |
+| `12_planned_lines.py` | Places on the planned Lines 8 to 11, not open yet, as the comparison group | `tabB13`, `figA4` |
 
 `estimators.py` holds the estimators: the staggered comparison with district averages estimated again in every bootstrap draw, the doubly robust version with controls, the nearest never served cells, the Wald ratio for the straight lines and the distance version of the instrument. `inputs.py` decides which cells are served, when, and by which station.
 

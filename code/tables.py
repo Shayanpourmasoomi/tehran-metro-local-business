@@ -423,7 +423,7 @@ def planned():
     write('tabB13_planned', 'Places on Planned Lines That Have Not Opened', 'l' + (PAIR + 'ccc') * 2,
           [line('', r'\multicolumn{5}{c}{Station within 1 km}', r'\multicolumn{5}{c}{Station within 1.5 km}'), r'\cmidrule(lr){2-6}\cmidrule(lr){7-11}',
            line('', *['Effect', '(s.e.)', 'Before, $p$', 'Served', 'Cells'] * 2)], body,
-          'Places on planned lines are never served cells within 1 km (left) or 1.5 km (right) of the planned routes of Lines 8 to 11, read from a network map of the metro company. The second row follows Table~\\ref{tab:tab2_main}, column (1), with only these cells as comparison. '
+          'Places on planned lines are never served cells within 1 km (left) or 1.5 km (right) of the planned routes of Lines 8 to 11, read from a network map of the metro company and the list of planned stations (Figure~\\ref{fig:planned}). The second row follows Table~\\ref{tab:tab2_main}, column (1), with only these cells as comparison. '
           'The third row compares them with the other never served cells of their district, as if they had been served in the years in which the real stations opened. '
           'Served gives the number of served cells, and in the third row the number of cells on planned lines. ' + ERRORS + ' ' + STARS, size='footnotesize', gap='2.8pt')
 

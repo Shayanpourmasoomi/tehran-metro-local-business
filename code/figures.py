@@ -338,6 +338,35 @@ def other_paths():
     return save(fig, 'figA2_other_paths')
 
 
+def planned_lines():
+    from common import IN_SAMPLE, NEW, city
+    from inputs import distance_to_segments
+    routes = pd.read_csv(s.DATA / 'planned_lines.csv')
+    pieces = routes[['x0', 'y0', 'x1', 'y1']].values.astype(float)
+    g, on = NEW[s.R_MAIN], distance_to_segments(city.xy, pieces).min(1) <= s.R_MAIN
+    value = np.full(city.n, 3)
+    value[(g > 0) & IN_SAMPLE] = 0
+    value[np.isnan(g) & on & IN_SAMPLE] = 1
+    value[np.isnan(g) & ~on & IN_SAMPLE] = 2
+    colours = ['#9DB7D1', '#E3B566', '#F6EBD3', '#F4F4F4']
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.3))
+    grid = base_map(ax, value, colours)
+    network(ax, old='#8C8C8C', new=BLUE)
+    ax.add_collection(LineCollection([[(a, b), (c, d)] for a, b, c, d in pieces], colors=PLUM, linewidths=1.3, zorder=7))
+    frame(ax, grid)
+    for number, (x, y) in {8: (538950, 3943950), 9: (544950, 3948400), 10: (520700, 3957850), 11: (522250, 3946850)}.items():
+        ax.text(x, y, str(number), ha='center', va='center', fontsize=8, color=PLUM, fontweight='bold', zorder=9,
+                bbox=dict(boxstyle='circle,pad=.22', fc='white', ec=PLUM, lw=.7))
+    keys = [Patch(fc=colours[0], ec='none', label='Served by a new station'), Patch(fc=colours[1], ec='none', label='Never served, on a planned line'),
+            Patch(fc=colours[2], ec='none', label='Never served, elsewhere')]
+    fig.legend(handles=keys, loc='upper left', bbox_to_anchor=(.14, .115), alignment='left', handlelength=1.2)
+    keys = [Line2D([], [], color=PLUM, lw=1.3, label='Planned Lines 8 to 11'),
+            Line2D([], [], marker='o', ms=4, mfc=BLUE, mec='white', color=BLUE, lw=1, label='New stations, 2015 to 2024'),
+            Line2D([], [], marker='o', ms=4, mfc='white', mec='#8C8C8C', color='#8C8C8C', lw=.8, label='Stations and lines before 2015')]
+    fig.legend(handles=keys, loc='upper left', bbox_to_anchor=(.52, .115), alignment='left', handlelength=1.6)
+    return save(fig, 'figA4_planned_lines')
+
+
 def moved_networks():
     t, q = read('moved_networks'), read('moved_networks_summary')
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.6), sharey=True, gridspec_kw=dict(wspace=.08))
@@ -354,7 +383,7 @@ def moved_networks():
     return save(fig, 'figA3_moved_networks')
 
 
-ALL = (map_of_openings, raw_shares, main_path, robustness, instrument, night_lights, filers, other_paths, moved_networks)
+ALL = (map_of_openings, raw_shares, main_path, robustness, instrument, night_lights, filers, other_paths, moved_networks, planned_lines)
 
 if __name__ == '__main__':
     for draw in ALL:
